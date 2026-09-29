@@ -16,7 +16,7 @@ type SubmissionState = 'idle' | 'submitting' | 'success' | 'error';
 
 const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 // Web3Forms access keys are public by design and are safe to use client-side.
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+const WEB3FORMS_ACCESS_KEY = '98cd78ca-11bd-4824-9f87-972c90e72337';
 
 export function ContactForm() {
   const [status, setStatus] = useState<SubmissionState>('idle');
