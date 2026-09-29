@@ -366,7 +366,7 @@ export function HomeLanding({
             }
           >
             <PreferListingWorkspace>
-              <ul className="flex flex-col gap-3">
+              <Grid as="ul" columns={1} gap="4">
                 {latestJobs.map((vm) => (
                   <li key={vm.id}>
                     <JobCard
@@ -389,7 +389,7 @@ export function HomeLanding({
                     />
                   </li>
                 ))}
-              </ul>
+              </Grid>
             </PreferListingWorkspace>
           </PageSection>
         ) : (
