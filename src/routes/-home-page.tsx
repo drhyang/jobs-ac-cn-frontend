@@ -63,7 +63,7 @@ export function HomePage() {
     }));
   const categoryCards = [...topCategories]
     .sort((a, b) => b.count - a.count)
-    .slice(0, 8)
+    .slice(0, 15)
     .map((related) => ({
       slug: related.slug,
       name: related.term,
