@@ -131,7 +131,7 @@ export const getHomePage = createServerFn({ method: 'GET' })
         postsCount: blog?.count,
         talentCount: talentPage?.count,
       });
-      const title = headTitle(seo.boardName, copy.metaTitle);
+      const title = copy.metaTitle;
       const description = copy.metaDescription;
       const canonical = selfUrl(seo.origin, '/');
       const head = {
