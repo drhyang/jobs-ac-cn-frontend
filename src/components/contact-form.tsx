@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+const WEB3FORMS_ACCESS_KEY = '98cd78ca-11bd-4824-9f87-972c90e72337';
 
 export function ContactForm() {
   const [status, setStatus] = useState<
@@ -19,8 +19,8 @@ export function ContactForm() {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    formData.append('access_key', 98cd78ca-11bd-4824-9f87-972c90e72337);
-    formData.append('from_name', 'Jobs.ac.cn Contact Page Form');
+    formData.append('access_key', WEB3FORMS_ACCESS_KEY);
+    formData.append('from_name', 'Jobs.ac.cn Contact Form');
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
