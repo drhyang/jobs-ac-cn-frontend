@@ -5,7 +5,6 @@ export type TaxonomyTermForTiles = {
   canonicalSlug: string;
   displayName: string;
   jobCount?: unknown;
-  parentId: string | null;
 };
 
 /**
@@ -18,18 +17,8 @@ export function topCategoriesFromTaxonomy(
   terms: ReadonlyArray<TaxonomyTermForTiles> | undefined,
 ): RelatedSearch[] | null {
   if (!terms || terms.length === 0) return null;
-
-
-  console.log('Top categories parentId debug:', {
-  terms: terms.map((term) => ({
-    name: term.displayName,
-    parentId: term.parentId,
-  })),
-});
-  
   const tiles: RelatedSearch[] = [];
   for (const term of terms) {
-    if (term.parentId !== null) continue;
     const jobCount = searchNumber(term.jobCount);
     if (jobCount === undefined) return null;
     tiles.push({
