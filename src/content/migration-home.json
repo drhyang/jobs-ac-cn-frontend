@@ -1,15 +1,32 @@
 {
-  "heroTitle": null,
-  "heroDescription": null,
-  "jobsTitle": null,
-  "jobsDescription": null,
-  "jobsViewMoreText": null,
-  "companiesTitle": null,
-  "companiesDescription": null,
-  "companiesViewMoreText": null,
-  "blogTitle": null,
-  "blogDescription": null,
-  "blogViewMoreText": null,
-  "metaTitle": "Jobs.ac.cn - Academic Jobs in China",
-  "metaDescription": "Find academic and professional jobs at universities, research institutes, and international campuses in China."
+  "en": {
+    "heroTitle": null,
+    "heroDescription": null,
+    "jobsTitle": null,
+    "jobsDescription": null,
+    "jobsViewMoreText": null,
+    "companiesTitle": null,
+    "companiesDescription": null,
+    "companiesViewMoreText": null,
+    "blogTitle": null,
+    "blogDescription": null,
+    "blogViewMoreText": null,
+    "metaTitle": "Jobs.ac.cn - Academic Jobs in China",
+    "metaDescription": "Find academic, research, administrative, and professional jobs at universities, research institutes, and other academic institutions across China."
+  },
+  "zh-cn": {
+    "heroTitle": null,
+    "heroDescription": null,
+    "jobsTitle": null,
+    "jobsDescription": null,
+    "jobsViewMoreText": null,
+    "companiesTitle": null,
+    "companiesDescription": null,
+    "companiesViewMoreText": null,
+    "blogTitle": null,
+    "blogDescription": null,
+    "blogViewMoreText": null,
+    "metaTitle": "Jobs.ac.cn - 中国学术人才网",
+    "metaDescription": "寻找中国高校、科研院所及其他学术机构的教学、科研、行政和专业职位。"
+  }
 }
