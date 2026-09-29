@@ -71,7 +71,7 @@ export const getHomePage = createServerFn({ method: 'GET' })
           // forwarded on the query string.
           {
             limit: HOME_CATEGORY_LIMIT,
-            sort: 'jobCount',
+            parentId: 'null',
           } as TaxonomyListQuery,
           { headers },
         )
