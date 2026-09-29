@@ -20,7 +20,7 @@ export function topCategoriesFromTaxonomy(
   if (!terms || terms.length === 0) return null;
   const tiles: RelatedSearch[] = [];
   for (const term of terms) {
-    if (term.parentId !== null) continue;
+    if (term.parentId == null) continue;
     const jobCount = searchNumber(term.jobCount);
     if (jobCount === undefined) return null;
     tiles.push({
