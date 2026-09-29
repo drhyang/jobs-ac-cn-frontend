@@ -1,169 +1,127 @@
-'use client';
-
-import { useState, type FormEvent } from 'react';
+import { useState } from 'react';
 
 import { Button } from '@/components/ui/button';
-import {
-  Field,
-  FieldDescription,
-  FieldGroup,
-  FieldLabel,
-} from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
-type SubmissionState = 'idle' | 'submitting' | 'success' | 'error';
-
-const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
-// Web3Forms access keys are public by design and are safe to use client-side.
-const WEB3FORMS_ACCESS_KEY = '98cd78ca-11bd-4824-9f87-972c90e72337';
+const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
 
 export function ContactForm() {
-  const [status, setStatus] = useState<SubmissionState>('idle');
-  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle');
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     setStatus('submitting');
-    setMessage('');
 
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const accessKey = WEB3FORMS_ACCESS_KEY;
 
-    if (!accessKey) {
-      setStatus('error');
-      setMessage('The contact form is not configured yet.');
-      return;
-    }
-
-    formData.set('access_key', accessKey);
-    formData.set(
-      'subject',
-      `Jobs.ac.cn contact form: ${formData.get('subject') ?? ''}`,
-    );
-    formData.set('from_name', 'Jobs.ac.cn Contact Form');
-    formData.set('replyto', String(formData.get('email') ?? ''));
+    formData.append('access_key', 98cd78ca-11bd-4824-9f87-972c90e72337);
+    formData.append('from_name', 'Jobs.ac.cn Contact Page Form');
 
     try {
-      const response = await fetch(WEB3FORMS_ENDPOINT, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: {
-          Accept: 'application/json',
-        },
         body: formData,
       });
 
-      const result = (await response.json()) as {
-        success?: boolean;
-        message?: string;
-      };
+      const result = await response.json();
 
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Unable to send your message.');
+      if (result.success) {
+        form.reset();
+        setStatus('success');
+      } else {
+        setStatus('error');
       }
-
-      form.reset();
-      setStatus('success');
-      setMessage(
-        'Thank you. Your message has been sent successfully. We will get back to you by email.',
-      );
     } catch {
       setStatus('error');
-      setMessage(
-        'We could not send your message. Please try again in a moment.',
-      );
     }
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="border-border bg-card rounded-2xl border p-6 shadow-sm sm:p-8"
-    >
+    <form onSubmit={handleSubmit} className="not-typeset space-y-6">
+      <div>
+        <label htmlFor="name" className="mb-2 block text-sm font-medium">
+          Name
+        </label>
+        <Input
+          id="name"
+          name="name"
+          type="text"
+          required
+          autoComplete="name"
+          placeholder="Your name"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="email" className="mb-2 block text-sm font-medium">
+          Email address
+        </label>
+        <Input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="Your email address"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="subject" className="mb-2 block text-sm font-medium">
+          Subject
+        </label>
+        <Input
+          id="subject"
+          name="subject"
+          type="text"
+          required
+          placeholder="What can we help you with?"
+        />
+      </div>
+
+      <div>
+        <label htmlFor="message" className="mb-2 block text-sm font-medium">
+          Message
+        </label>
+        <Textarea
+          id="message"
+          name="message"
+          required
+          rows={7}
+          placeholder="Write your message here..."
+        />
+      </div>
+
+      {/* Honeypot field for basic spam protection */}
       <input
         type="checkbox"
         name="botcheck"
-        tabIndex={-1}
-        aria-hidden="true"
         className="hidden"
+        style={{ display: 'none' }}
+        tabIndex={-1}
+        autoComplete="off"
       />
 
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="contact-name">Name</FieldLabel>
-          <Input
-            id="contact-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            placeholder="Your name"
-            required
-            disabled={status === 'submitting'}
-          />
-        </Field>
+      {status === 'success' ? (
+        <p className="rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-800">
+          Thank you. Your message has been sent successfully.
+        </p>
+      ) : null}
 
-        <Field>
-          <FieldLabel htmlFor="contact-email">Email address</FieldLabel>
-          <Input
-            id="contact-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            placeholder="you@example.com"
-            required
-            disabled={status === 'submitting'}
-          />
-          <FieldDescription>
-            We will use this address to reply to your enquiry.
-          </FieldDescription>
-        </Field>
+      {status === 'error' ? (
+        <p className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+          Sorry, your message could not be sent. Please try again.
+        </p>
+      ) : null}
 
-        <Field>
-          <FieldLabel htmlFor="contact-subject">Subject</FieldLabel>
-          <Input
-            id="contact-subject"
-            name="subject"
-            type="text"
-            placeholder="What can we help you with?"
-            required
-            disabled={status === 'submitting'}
-          />
-        </Field>
-
-        <Field>
-          <FieldLabel htmlFor="contact-message">Message</FieldLabel>
-          <Textarea
-            id="contact-message"
-            name="message"
-            placeholder="Tell us how we can help."
-            rows={7}
-            required
-            disabled={status === 'submitting'}
-            className="min-h-40 resize-y"
-          />
-        </Field>
-
-        {status === 'success' || status === 'error' ? (
-          <div
-            role="status"
-            aria-live="polite"
-            className={
-              status === 'success'
-                ? 'text-sm text-green-700 dark:text-green-400'
-                : 'text-destructive text-sm'
-            }
-          >
-            {message}
-          </div>
-        ) : null}
-
-        <div className="flex items-center justify-end">
-          <Button type="submit" disabled={status === 'submitting'}>
-            {status === 'submitting' ? 'Sending…' : 'Send message'}
-          </Button>
-        </div>
-      </FieldGroup>
+      <Button type="submit" disabled={status === 'submitting'}>
+        {status === 'submitting' ? 'Sending…' : 'Send message'}
+      </Button>
     </form>
   );
 }
