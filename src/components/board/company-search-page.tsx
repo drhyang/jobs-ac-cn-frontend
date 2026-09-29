@@ -21,14 +21,11 @@ import {
 import { ListingPagination } from '@/components/board/listing-pagination';
 import { Box } from '@/components/layout/box';
 import { Page } from '@/components/layout/page';
-import { InPlaceListingSelect } from '@/components/master-detail-link';
 import {
-  SearchResultDetail,
-  SearchResultsLayout,
   SearchResultsList,
   SearchResultsToolbar,
 } from '@/components/search-results/search-results';
-import { Badge } from '@/components/ui/badge';
+import { SearchResultsLayoutCompany } from '@/components/search-results/search-results-layout-company';
 import { buttonVariants } from '@/components/ui/button';
 import {
   Empty,
@@ -38,7 +35,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty';
-import { useSearchSelection } from '@/hooks/use-search-selection';
 import { ADS_OFF, type BoardAdsConfig } from '@/lib/board-ads';
 import { entityCount } from '@/lib/entity-count';
 import { clampPage, listingPageHref } from '@/lib/pagination';
@@ -56,10 +52,6 @@ export function CompanySearchPage({
   markets,
   customFilters,
   onPageChange,
-  selectedCompany,
-  onSelectedCompanyReplace,
-  onSelectedCompanyPush,
-  detail,
   startAd,
   endAd,
   ads = ADS_OFF,
@@ -92,14 +84,6 @@ export function CompanySearchPage({
   const hasCustomFilters = Boolean(customFilters?.active.length);
   const hasActiveSearch = Boolean(query || breadcrumb || hasCustomFilters);
   const companyVms = companies;
-  const companySlugs = companyVms.map((company) => company.slug);
-  const selection = useSearchSelection({
-    selectedId: selectedCompany,
-    resultIds: companySlugs,
-    page,
-    onReplace: onSelectedCompanyReplace,
-    onPush: onSelectedCompanyPush,
-  });
   const locale = getLocale();
   const resultCountLabel = entityCount(count, locale, m.count_companies, {
     singular: chromeEntity().companySingular,
@@ -126,6 +110,32 @@ export function CompanySearchPage({
       ) : null}
     </div>
   );
+  const marketsSidebar = (
+    <aside
+      aria-label={m.companiesIndex_browseByMarketHeading()}
+      data-slot="company-markets-sidebar"
+      className="hidden min-w-0 overflow-y-auto border-l md:block"
+    >
+      <div className="space-y-3 p-5">
+        <h2 className="text-sm font-semibold">
+          {m.companiesIndex_browseByMarketHeading()}
+        </h2>
+        <nav aria-label={m.companiesIndex_browseByMarketHeading()}>
+          <div className="flex flex-col gap-1">
+            {markets.map((market) => (
+              <Link
+                key={market.slug}
+                to={companyMarketPath(market.slug)}
+                className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md px-2 py-1.5 text-sm transition-colors"
+              >
+                {market.name}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      </div>
+    </aside>
+  );
   return (
     <Page width="wide" fill>
       <main
@@ -144,11 +154,11 @@ export function CompanySearchPage({
           className="min-w-0 overflow-x-clip md:flex md:min-h-0 md:flex-1 md:overflow-hidden"
         >
           {companyVms.length === 0 ? (
-            <SearchResultsLayout
+            <SearchResultsLayoutCompany
               startAd={rails.startAd}
               endAd={rails.endAd}
               list={
-                <div className="space-y-4 px-4 pt-4 pb-4 md:col-span-2 md:px-0">
+                <div className="space-y-4 px-4 pt-4 pb-4 md:px-0">
                   {searchUnavailable ? null : (
                     <div className="space-y-4">{resultsBar}</div>
                   )}
@@ -182,35 +192,26 @@ export function CompanySearchPage({
                   </Empty>
                 </div>
               }
-              detail={null}
+              detail={marketsSidebar}
             />
           ) : (
-            <SearchResultsLayout
+            <SearchResultsLayoutCompany
               startAd={rails.startAd}
               endAd={rails.endAd}
               list={
                 <SearchResultsList
-                  ref={selection.listRef}
                   label={m.companySearch_resultsRegionLabel()}
                   scrollRestorationId="companies-search-results"
                 >
                   <div className="space-y-4">{resultsBar}</div>
 
-                  <InPlaceListingSelect onSelect={selection.onResultActivate}>
-                    <ListingAdResults ads={ads}>
-                      {companyVms.map((vm, index) => {
-                        const companySlug = companySlugs[index]!;
-                        return (
-                          <div key={vm.id} data-result-id={companySlug}>
-                            <CompanySearchResult
-                              vm={vm}
-                              selected={companySlug === selection.selectedId}
-                            />
-                          </div>
-                        );
-                      })}
-                    </ListingAdResults>
-                  </InPlaceListingSelect>
+                  <ListingAdResults ads={ads}>
+                    {companyVms.map((vm) => (
+                      <div key={vm.id}>
+                        <CompanySearchResult vm={vm} />
+                      </div>
+                    ))}
+                  </ListingAdResults>
 
                   <ListingPagination
                     compact
@@ -224,41 +225,9 @@ export function CompanySearchPage({
                     }
                     onPageChange={onPageChange}
                   />
-
-                  {markets.length > 0 ? (
-                    <section
-                      aria-label={m.companiesIndex_browseByMarketHeading()}
-                      className="border-border space-y-3 border-t pt-4"
-                    >
-                      <h2 className="text-sm font-semibold">
-                        {m.companiesIndex_browseByMarketHeading()}
-                      </h2>
-                      <div className="flex flex-wrap gap-1.5">
-                        {markets.map((market) => (
-                          <Badge
-                            key={market.slug}
-                            variant="outline"
-                            render={
-                              <Link to={companyMarketPath(market.slug)} />
-                            }
-                          >
-                            {market.name}
-                          </Badge>
-                        ))}
-                      </div>
-                    </section>
-                  ) : null}
                 </SearchResultsList>
               }
-              detail={
-                <SearchResultDetail
-                  ref={selection.detailRef}
-                  label={m.companySearch_selectedCompanyRegionLabel()}
-                  scrollRestorationId="companies-selected-detail"
-                >
-                  {detail}
-                </SearchResultDetail>
-              }
+              detail={marketsSidebar}
             />
           )}
         </div>
