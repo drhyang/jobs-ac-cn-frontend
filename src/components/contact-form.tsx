@@ -20,7 +20,17 @@ export function ContactForm() {
     const formData = new FormData(form);
 
     formData.append('access_key', WEB3FORMS_ACCESS_KEY);
-    formData.append('from_name', 'Jobs.ac.cn Contact Form');
+
+    const visitorSubject =
+    formData.get('subject')?.toString().trim() || '';
+    
+    const visitorName =
+    formData.get('name')?.toString().trim() || '';
+    
+    formData.set(
+      'subject',
+      `${visitorSubject} - ${visitorName}`,
+    );
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
