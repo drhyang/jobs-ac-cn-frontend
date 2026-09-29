@@ -1,0 +1,188 @@
+// @vitest-environment jsdom
+import '@testing-library/jest-dom/vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import {
+  BlockedController,
+  InboxController,
+  messagesRuntimeDependencies,
+  ThreadController,
+  type MessagesRuntimeDependencies,
+} from './-messages-runtime';
+
+import type {
+  BlockedUser,
+  Conversation,
+  ConversationDetail,
+} from '@cavuno/board';
+
+const getInbox = vi.fn<MessagesRuntimeDependencies['getInbox']>();
+const markRead = vi.fn<MessagesRuntimeDependencies['markRead']>();
+const unblockUser = vi.fn<MessagesRuntimeDependencies['unblockUser']>();
+const useVisiblePoll = vi.fn<MessagesRuntimeDependencies['useVisiblePoll']>();
+const dependencies: MessagesRuntimeDependencies = {
+  ...messagesRuntimeDependencies,
+  getInbox,
+  markRead,
+  unblockUser,
+  useVisiblePoll,
+};
+
+const conversation: Conversation = {
+  id: 'conversation-1',
+  object: 'conversation',
+  lastMessageAt: '2026-07-14T05:00:00.000Z',
+  lastMessageSnippet: 'Latest reply',
+  lastMessageAuthorBoardUserId: 'candidate-1',
+  archivedAt: null,
+  hasUnread: true,
+  counterparty: {
+    boardUserId: 'candidate-1',
+    displayName: 'Hue Le',
+    avatarUrl: null,
+    companyName: null,
+    handle: 'hue',
+    companySlug: null,
+  },
+};
+
+const blockedUser: BlockedUser = {
+  id: 'block-1',
+  object: 'blocked_user',
+  boardUserId: 'candidate-1',
+  displayName: 'Hue Le',
+  avatarUrl: null,
+  createdAt: '2026-07-14T00:00:00.000Z',
+};
+
+const detail: ConversationDetail = {
+  ...conversation,
+  viewerRole: 'employer',
+  viewerLastReadMessageId: null,
+};
+
+afterEach(cleanup);
+
+describe('messaging runtime failures', () => {
+  beforeEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it('announces a failed inbox pagination request and leaves Load more available', async () => {
+    getInbox.mockRejectedValue(new Error('Network failed'));
+
+    render(
+      <InboxController
+        initial={{
+          object: 'list',
+          url: '/v1/me/conversations',
+          data: [conversation],
+          hasMore: true,
+          nextCursor: 'next-page',
+        }}
+        archived={false}
+        onSelect={vi.fn()}
+        dependencies={dependencies}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Load more' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Something went wrong. Please try again.',
+    );
+    expect(screen.getByRole('alert')).toHaveAttribute('data-slot', 'alert');
+    expect(screen.getByRole('button', { name: 'Load more' })).toBeEnabled();
+  });
+
+  it('announces a failed unblock without removing the blocked user', async () => {
+    unblockUser.mockRejectedValue(new Error('Network failed'));
+
+    render(
+      <BlockedController initial={[blockedUser]} dependencies={dependencies} />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Unblock' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Something went wrong. Please try again.',
+    );
+    expect(screen.getByRole('alert')).toHaveAttribute('data-slot', 'alert');
+    expect(screen.getByText('Hue Le')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Unblock' })).toBeEnabled();
+  });
+
+  it('announces when a conversation could not be marked as read', async () => {
+    markRead.mockRejectedValue(new Error('Mark read failed'));
+
+    render(
+      <ThreadController
+        initialConversation={detail}
+        initialMessages={{
+          object: 'list',
+          url: `/v1/me/conversations/${conversation.id}/messages`,
+          data: [],
+          hasMore: false,
+          nextCursor: null,
+        }}
+        initialBlockStatus={{ object: 'block_status', blocked: false }}
+        onExit={vi.fn()}
+        dependencies={dependencies}
+      />,
+    );
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Something went wrong. Please try again.',
+    );
+  });
+
+  it('keeps an open inbox and thread comfortably inside the API call budget', () => {
+    markRead.mockResolvedValue({
+      object: 'read_receipt',
+      markedAt: '2026-07-14T05:00:00.000Z',
+    });
+
+    render(
+      <InboxController
+        initial={{
+          object: 'list',
+          url: '/v1/me/conversations',
+          data: [conversation],
+          hasMore: false,
+          nextCursor: null,
+        }}
+        archived={false}
+        onSelect={vi.fn()}
+        dependencies={dependencies}
+      />,
+    );
+    render(
+      <ThreadController
+        initialConversation={detail}
+        initialMessages={{
+          object: 'list',
+          url: `/v1/me/conversations/${conversation.id}/messages`,
+          data: [],
+          hasMore: false,
+          nextCursor: null,
+        }}
+        initialBlockStatus={{ object: 'block_status', blocked: false }}
+        onExit={vi.fn()}
+        dependencies={dependencies}
+      />,
+    );
+
+    const [inboxPoll, threadPoll] = useVisiblePoll.mock.calls.map(
+      (call) => call[1] ?? 4_000,
+    );
+    const unreadCallsPerMinute = 8;
+    const inboxCallsPerMinute = (60_000 / inboxPoll) * 2;
+    const threadCallsPerMinute = (60_000 / threadPoll) * 4;
+
+    // Leave at least 60% of the per-board-user 100/minute allowance for
+    // initial loads, read receipts, replies, and ordinary navigation.
+    expect(
+      unreadCallsPerMinute + inboxCallsPerMinute + threadCallsPerMinute,
+    ).toBeLessThanOrEqual(40);
+  });
+});

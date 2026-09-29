@@ -1,0 +1,460 @@
+'use client';
+
+import { lazy, Suspense, useRef, useState, type ReactNode } from 'react';
+
+import { MENU_COLOR } from '#/starter-config';
+
+import { Link } from '@tanstack/react-router';
+import {
+  BadgeCheck,
+  BookOpenText,
+  BriefcaseBusiness,
+  Building2,
+  Loader2,
+  Menu,
+  Users,
+  X,
+} from 'lucide-react';
+
+import { resolveTalentDirectoryVisibility } from '../board/board-feature-flags';
+import { menuColorClasses } from '../lib/menu-color';
+import { resolveSignupDestination } from '../lib/signup-destination';
+import { m } from '../paraglide/messages';
+
+import type { SignOutAction } from './header-account-menu';
+import type { CompanyMarketSuggestionState } from '@/components/company-search-combobox';
+import { HeaderSearchEnhanced } from '@/components/header-search-enhanced';
+import type { KeywordSuggestionState } from '@/components/keyword-combobox';
+import { Box } from '@/components/layout/box';
+import type { LocationSearchState } from '@/components/location-combobox';
+import { Button, buttonVariants } from '@/components/ui/button';
+import { jobSearchCopy } from '@/copy-groups/job-search';
+import { navCopy } from '@/copy-groups/nav';
+import { employerPostDestination } from '@/lib/employer-post-destination';
+import type {
+  HeaderSearchLocation,
+  HeaderSearchMarket,
+  HeaderSearchState,
+  HeaderSearchSubmission,
+  HeaderSearchTerm,
+} from '@/lib/header-search';
+import { hideBrokenImage } from '@/lib/hide-broken-image';
+import {
+  chromeFooter,
+  chromeRemovedNavItems,
+  orderEnabledNavIds,
+} from '@/lib/site-chrome';
+import { cn } from '@/lib/utils';
+import type { BoardUser, CompanyMembership } from '@cavuno/board';
+const navItemClassName =
+  'relative flex min-w-16 flex-col items-center justify-center gap-0.5 border-b-2 border-transparent px-3 py-2 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50';
+
+const LazyAccountMenu = lazy(() =>
+  import('./header-account-menu').then(({ HeaderAccountMenu }) => ({
+    default: HeaderAccountMenu,
+  })),
+);
+
+const LazyMobileMenu = lazy(() =>
+  import('./header-mobile-menu').then(({ HeaderMobileMenu }) => ({
+    default: HeaderMobileMenu,
+  })),
+);
+
+/** Shared, header-owned search field state — one copy even when the form
+ * renders twice (page header + open mobile-nav sheet). */
+export interface HeaderSearchFields {
+  value: string;
+  setValue: (value: string) => void;
+  location: HeaderSearchLocation | null;
+  setLocation: (location: HeaderSearchLocation | null) => void;
+  term: HeaderSearchTerm | null;
+  setTerm: (term: HeaderSearchTerm | null) => void;
+  market: HeaderSearchMarket | null;
+  setMarket: (market: HeaderSearchMarket | null) => void;
+}
+
+export interface HeaderSearchProps {
+  search: HeaderSearchState & {
+    onSubmit: (submission: HeaderSearchSubmission) => void;
+    keywordSuggestions: KeywordSuggestionState;
+    blogSuggestions: KeywordSuggestionState;
+    companyMarketSuggestions: CompanyMarketSuggestionState;
+    locationSuggestions: LocationSearchState;
+  };
+  fields: HeaderSearchFields;
+  jobsPlaceholder: string;
+  companiesPlaceholder: string;
+  talentPlaceholder: string;
+  blogPlaceholder: string;
+}
+
+function HeaderSearch(props: HeaderSearchProps) {
+  return <HeaderSearchEnhanced {...props} />;
+}
+
+export default function Header({
+  boardName,
+  logoUrl,
+  user,
+  features,
+  hasAccessGrant = false,
+  employerCompanies = null,
+  onSignOut,
+  signOutAction,
+  talentDirectoryVisibility,
+  hasMembershipPage = false,
+  search,
+  messagesNav,
+}: {
+  boardName: string;
+  logoUrl: string | null;
+  user: BoardUser | null;
+  language: string;
+  features: {
+    candidates: boolean;
+    employers: boolean;
+    publicJobSubmission: boolean;
+    blog: boolean;
+    talentDirectory: 'off' | 'public' | 'employers_only' | boolean;
+    nativeApplications: boolean;
+    jobRecommendationsEnabled?: boolean;
+  };
+  hasAccessGrant?: boolean;
+  employerCompanies?: CompanyMembership[] | null;
+  onSignOut: () => void;
+  signOutAction?: SignOutAction;
+  talentDirectoryVisibility: 'off' | 'public' | 'employers_only' | null;
+  /** Whether the board publishes a membership plan (the Memberships link). */
+  hasMembershipPage?: boolean;
+  messagesNav?: ReactNode;
+  search: HeaderSearchState & {
+    onSubmit: (submission: HeaderSearchSubmission) => void;
+    keywordSuggestions: KeywordSuggestionState;
+    blogSuggestions: KeywordSuggestionState;
+    companyMarketSuggestions: CompanyMarketSuggestionState;
+    locationSuggestions: LocationSearchState;
+  };
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  // One copy of the search field state for BOTH renders of the form (the
+  // page header and the open mobile-nav sheet share it, so opening the menu
+  // never swaps the input for an empty twin).
+  const [searchValue, setSearchValue] = useState(search.query);
+  const [searchLocation, setSearchLocation] =
+    useState<HeaderSearchLocation | null>(search.location);
+  const [searchTerm, setSearchTerm] = useState<HeaderSearchTerm | null>(
+    search.term,
+  );
+  const [searchMarket, setSearchMarket] = useState<HeaderSearchMarket | null>(
+    search.market,
+  );
+  // Route changes used to remount the form via a key; with the state lifted
+  // here, resync it when the URL-derived search identity changes instead
+  // (React's adjust-state-during-render pattern).
+  const searchKey = `${search.scope}:${search.query}:${
+    search.location?.slug ?? ''
+  }:${search.term?.type ?? ''}:${search.term?.slug ?? ''}:${
+    search.market?.slug ?? ''
+  }`;
+  const [lastSearchKey, setLastSearchKey] = useState(searchKey);
+  if (lastSearchKey !== searchKey) {
+    setLastSearchKey(searchKey);
+    setSearchValue(search.query);
+    setSearchLocation(search.location);
+    setSearchTerm(search.term);
+    setSearchMarket(search.market);
+  }
+  const searchFields = {
+    value: searchValue,
+    setValue: setSearchValue,
+    location: searchLocation,
+    setLocation: setSearchLocation,
+    term: searchTerm,
+    setTerm: setSearchTerm,
+    market: searchMarket,
+    setMarket: setSearchMarket,
+  };
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const copy = {
+    jobSearch: jobSearchCopy(),
+    nav: navCopy(),
+  };
+  const talentMode = resolveTalentDirectoryVisibility(
+    talentDirectoryVisibility,
+    features.talentDirectory,
+  );
+  // 'off' is a truthy string — compare explicitly, never coerce.
+  const talentDirectoryEnabled = talentMode !== 'off';
+  const removedNav = new Set(chromeRemovedNavItems());
+  const navLinks = [
+    {
+      id: 'home',
+      to: '/jobs',
+      label: copy.nav.home,
+      icon: BriefcaseBusiness,
+      enabled: true,
+    },
+    {
+      id: 'companies',
+      to: '/companies',
+      label: copy.nav.companies,
+      icon: Building2,
+      enabled: true,
+    },
+    {
+      id: 'talent',
+      to: '/talent',
+      label: copy.nav.talent,
+      icon: Users,
+      enabled: talentDirectoryEnabled,
+    },
+    {
+      id: 'blog',
+      to: '/blog',
+      label: copy.nav.blog,
+      icon: BookOpenText,
+      enabled: features.blog,
+    },
+    {
+      id: 'memberships',
+      to: '/memberships',
+      label: copy.nav.memberships,
+      icon: BadgeCheck,
+      // Loader-driven, so the link never flashes in on a board that
+      // publishes no membership plan (and /memberships 404s there).
+      enabled: hasMembershipPage,
+    },
+  ] as const;
+  const enabledNavLinks = navLinks.filter(
+    (item) => item.enabled && !removedNav.has(item.id),
+  );
+  const visibleNavIds = orderEnabledNavIds(
+    enabledNavLinks.map((item) => item.id),
+    chromeFooter().navigationOrder,
+  );
+  const navById = new Map(enabledNavLinks.map((item) => [item.id, item]));
+  const visibleNavLinks = visibleNavIds.flatMap((id) => {
+    const item = navById.get(id);
+    return item ? [item] : [];
+  });
+  const postRemoved = removedNav.has('post');
+  const signInLabel = m.siteHeader_signInLabel();
+  const signUpLabel = m.siteHeader_signUpLabel();
+  const authEnabled = features.candidates || features.employers;
+  const signUpHref = resolveSignupDestination(features);
+  const employerPost = employerPostDestination(user, employerCompanies);
+  const postJobClassName = cn(
+    buttonVariants({ variant: 'outline', size: 'sm' }),
+    'hidden xl:inline-flex',
+  );
+  const postJob =
+    features.publicJobSubmission && !postRemoved ? (
+      employerPost.kind === 'company' ? (
+        <Link
+          to="/employers/companies/$slug/jobs/new"
+          params={{ slug: employerPost.slug }}
+          className={postJobClassName}
+        >
+          {copy.nav.post}
+        </Link>
+      ) : (
+        <Link to="/post" className={postJobClassName}>
+          {copy.nav.post}
+        </Link>
+      )
+    ) : null;
+  const headerLeft = (
+    <div
+      data-slot="header-left"
+      data-test="header-left"
+      className="contents xl:col-start-1 xl:row-start-1 xl:flex xl:min-w-0 xl:items-center xl:gap-3"
+    >
+      <Link
+        to="/"
+        className="text-foreground focus-visible:ring-ring/50 col-start-1 row-start-1 flex shrink-0 items-center gap-2.5 rounded-xl text-base font-semibold outline-none hover:no-underline focus-visible:ring-2"
+      >
+        {logoUrl ? (
+          // Decorative when the board name is present (visually or as
+          // sr-only). Empty alt keeps the link name from doubling.
+          <img
+            src={logoUrl}
+            alt=""
+            width={32}
+            height={32}
+            className="size-8 rounded-xl"
+            onError={hideBrokenImage}
+          />
+        ) : null}
+        {/*
+          On narrow viewports with a logo + search, the wordmark is clipped
+          for layout — use `sr-only` (not `hidden`) so the home link still
+          has discernible text for screen readers / Lighthouse.
+        */}
+        <span
+          className={cn(
+            'max-w-48 truncate',
+            search.visible &&
+              logoUrl &&
+              'sr-only sm:not-sr-only sm:inline xl:sr-only 2xl:not-sr-only 2xl:inline',
+          )}
+          title={boardName}
+        >
+          {boardName}
+        </span>
+      </Link>
+
+      {search.visible ? (
+        <HeaderSearch
+          search={search}
+          fields={searchFields}
+          jobsPlaceholder={copy.jobSearch.keywordPlaceholder}
+          companiesPlaceholder={m.companySearchBar_placeholderText()}
+          talentPlaceholder={m.talentDirectory_searchPlaceholder()}
+          blogPlaceholder={m.blogSearchBar_placeholderText()}
+        />
+      ) : null}
+    </div>
+  );
+  const accountActions = signingOut ? (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      disabled
+      aria-label={m.accountHome_signOutLabel()}
+    >
+      <Loader2
+        role="status"
+        aria-label={m.ui_loadingLabel()}
+        className="size-4 animate-spin"
+      />
+    </Button>
+  ) : user ? (
+    <>
+      {messagesNav}
+      <Suspense fallback={null}>
+        <LazyAccountMenu
+          user={user}
+          hasAccessGrant={hasAccessGrant}
+          nativeApplications={features.nativeApplications}
+          jobRecommendationsEnabled={features.jobRecommendationsEnabled ?? true}
+          employerCompanies={employerCompanies}
+          canPostJobs={features.publicJobSubmission}
+          onSignOut={onSignOut}
+          onSignOutPendingChange={setSigningOut}
+          signOutAction={signOutAction}
+        />
+      </Suspense>
+    </>
+  ) : (
+    <>
+      {authEnabled ? (
+        <Link
+          to="/auth/sign-in"
+          search={{ returnTo: '/account' }}
+          className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        >
+          {signInLabel}
+        </Link>
+      ) : null}
+      {postJob}
+      {signUpHref ? (
+        <Link to={signUpHref} className={buttonVariants({ size: 'sm' })}>
+          {signUpLabel}
+        </Link>
+      ) : null}
+    </>
+  );
+
+  return (
+    <>
+      <header
+        data-menu-color={MENU_COLOR}
+        className={cn(
+          // Sticky keeps the real header (and its single search field) at the
+          // top while the mobile nav panel is open, so the panel can pin with
+          // CSS `top-16` (matches min-h-16) instead of getBoundingClientRect.
+          'border-border text-foreground sticky top-0 z-50 border-b',
+          ...menuColorClasses(MENU_COLOR),
+        )}
+      >
+        <Box paddingX={{ base: '4', md: '8' }}>
+          <div className="grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            {headerLeft}
+
+            <nav
+              aria-label={m.siteHeader_primaryNavigationAriaLabel()}
+              data-slot="header-primary-navigation"
+              className="col-start-2 row-start-1 hidden shrink-0 items-stretch gap-0.5 self-stretch justify-self-center xl:flex"
+            >
+              {visibleNavLinks.map((item) => (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={cn(navItemClassName, 'hover:no-underline')}
+                  activeProps={{
+                    className: cn(
+                      navItemClassName,
+                      'border-primary text-foreground hover:no-underline',
+                    ),
+                  }}
+                >
+                  <item.icon className="size-5" aria-hidden="true" />
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+
+            <div
+              data-slot="header-actions"
+              data-test="header-actions"
+              className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 justify-self-end xl:col-start-3"
+            >
+              {accountActions}
+              <Button
+                ref={menuButtonRef}
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="text-foreground xl:hidden"
+                aria-label={
+                  menuOpen
+                    ? m.siteHeader_closeNavMenuAriaLabel()
+                    : m.siteHeader_openNavMenuAriaLabel()
+                }
+                aria-haspopup="dialog"
+                aria-expanded={menuOpen}
+                aria-controls="mobile-navigation-dialog"
+                onClick={() => setMenuOpen((open) => !open)}
+              >
+                {menuOpen ? (
+                  <X aria-hidden="true" />
+                ) : (
+                  <Menu aria-hidden="true" />
+                )}
+              </Button>
+            </div>
+          </div>
+        </Box>
+      </header>
+      {menuOpen ? (
+        <Suspense fallback={null}>
+          <LazyMobileMenu
+            navLinks={visibleNavLinks}
+            showPostJob={!user && features.publicJobSubmission && !postRemoved}
+            navigationLabel={m.siteHeader_primaryNavigationAriaLabel()}
+            postJobLabel={copy.nav.post}
+            onOpenChange={(open) => {
+              setMenuOpen(open);
+              if (!open) {
+                queueMicrotask(() => menuButtonRef.current?.focus());
+              }
+            }}
+          />
+        </Suspense>
+      ) : null}
+    </>
+  );
+}

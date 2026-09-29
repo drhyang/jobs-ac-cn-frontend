@@ -1,0 +1,91 @@
+/**
+ * Runtime board feature flags that `@cavuno/board` carries on the board
+ * context at runtime but does not yet type on the public board-context
+ * shape. Resolve them once, at the single server boundary that reads the
+ * context (`getBoardContext` in `src/server/queries.ts`), and hand
+ * components clean typed booleans so no cast leaks into presentation.
+ *
+ * Existing additive flags and Job recommendations are default-on. Recommended
+ * talent is deliberately opt-in, so an absent value remains off.
+ *
+ *  - `nativeApplications === false` ⇒ external-applications-only: native
+ *    apply is 422'd and applicant / pipeline reads 404 / are disabled.
+ *  - `messaging === false` ⇒ the whole applicant↔employer messaging surface
+ *    is off.
+ *
+ * The boundary cast can be removed once `@cavuno/board` types
+ * `features.nativeApplications` and `features.messaging`.
+ */
+import type { BoardSdk } from '@cavuno/board';
+
+type BoardContextFeatures = Awaited<
+  ReturnType<BoardSdk['context']>
+>['features'];
+
+export interface RuntimeBoardFeatureFlags {
+  /** false ⇒ external-applications-only (no native apply / applications). */
+  nativeApplications: boolean;
+  /** false ⇒ the applicant↔employer messaging surface is off. */
+  messaging: boolean;
+  /** false ⇒ candidate-facing job recommendations are unavailable. */
+  jobRecommendationsEnabled: boolean;
+  /** false ⇒ recommended talent is unavailable. */
+  recommendedTalentEnabled: boolean;
+}
+
+type RuntimeBoardFeatureInput = Omit<
+  BoardContextFeatures,
+  keyof RuntimeBoardFeatureFlags
+> &
+  Partial<RuntimeBoardFeatureFlags>;
+
+export type TalentDirectoryVisibility = 'off' | 'public' | 'employers_only';
+
+/** Preserve the tri-state feature enum while supporting older boolean boards. */
+export function resolveTalentDirectoryVisibility(
+  explicit: TalentDirectoryVisibility | boolean | null | undefined,
+  configured: TalentDirectoryVisibility | boolean | undefined,
+): TalentDirectoryVisibility {
+  // 'off' is a truthy string — never coerce. Prefer off if either signal
+  // says so, so a boolean leftover `features.talentDirectory: true` cannot
+  // keep Talent in the chrome after the directory is turned off.
+  if (explicit === 'off' || configured === 'off') return 'off';
+  if (explicit === 'public' || explicit === 'employers_only') return explicit;
+  if (configured === 'public' || configured === 'employers_only') {
+    return configured;
+  }
+  const fallback = explicit ?? configured;
+  if (fallback === true) return 'public';
+  return 'off';
+}
+
+/**
+ * Read runtime flags off the context's `features` group, narrowing once here
+ * at the boundary. Recommended talent is the sole default-off capability.
+ */
+export function resolveRuntimeFeatureFlags(
+  features: RuntimeBoardFeatureInput,
+): RuntimeBoardFeatureFlags {
+  // SAFETY: Runtime feature flags are additive wire fields that may be absent
+  // from the pinned SDK type; defaults follow the platform contract below.
+  const parity = features as BoardContextFeatures & {
+    nativeApplications?: boolean;
+    messaging?: boolean;
+    jobRecommendationsEnabled?: boolean;
+    recommendedTalentEnabled?: boolean;
+  };
+  return {
+    nativeApplications: parity.nativeApplications ?? true,
+    messaging: parity.messaging ?? true,
+    jobRecommendationsEnabled: parity.jobRecommendationsEnabled ?? true,
+    recommendedTalentEnabled: parity.recommendedTalentEnabled ?? false,
+  };
+}
+
+/** Keep the rest of a cached board shell available when a fresh kill-switch
+ * read fails, while never re-exposing recommendations from stale state. */
+export function failClosedJobRecommendations<
+  Features extends { jobRecommendationsEnabled: boolean },
+>(features: Features): Features {
+  return { ...features, jobRecommendationsEnabled: false };
+}

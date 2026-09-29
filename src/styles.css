@@ -1,0 +1,107 @@
+@import './theme.css';
+@import './typeset.css';
+
+html,
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-variant-ligatures: contextual;
+  font-variant-ligatures: contextual;
+  -webkit-font-kerning: normal;
+  font-kerning: normal;
+}
+
+/* Hide the default expand arrow on Safari. */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Hide default arrows from number inputs. */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+/* Hide the default clear button (X) from search inputs. */
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+/* Hide the default outline on chart elements. */
+.recharts-surface,
+.recharts-surface g,
+.recharts-surface path {
+  outline: none;
+}
+
+/* ── App shell ── */
+
+/* Reserve space for the window scrollbar so navigating between pages that
+   overflow the viewport (blog, company detail) and pages that don't
+   (short/empty states such as /talent) doesn't add or remove the scrollbar
+   and shift centered layouts horizontally. Only classic scrollbars take
+   space, so this is inert on overlay scrollbars (macOS default) — which is
+   fine, since overlay scrollbars never cause the shift. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* Quiet the classic scrollbars that live in that reserved space: a slim,
+   muted thumb on a transparent track, themed via --border so both modes
+   stay subtle. Standard properties only (Chromium 121+/Firefox; Safari
+   ignores scrollbar-color and keeps its overlay bars, which never looked
+   heavy to begin with). `scrollbar-color` inherits from the root; width
+   does not, so it is applied to every scroll container. */
+:root {
+  scrollbar-color: var(--border) transparent;
+}
+* {
+  scrollbar-width: thin;
+}
+
+/* ── Z-index scale ──
+   The app's named stacking order, low → high. Keep magic `z-[…]` values out
+   of components: reach for a token (`z-(--z-skip-link)`, `after:z-(--z-card-overlay)`)
+   so the whole layering order stays legible and collision-free in one place.
+
+     --z-card-overlay    1   a card's stretched-link ::after hit target — above
+                             sibling card content, below page chrome
+     --z-floating-stack 40   bottom-corner floating widgets (job-alert prompt,
+                             messaging dock)
+     --z-overlay        50   portalled overlays: menus, popovers, dialogs,
+                             sheets, drawers, tooltips (the shadcn default)
+     --z-preview-toolbar 60  the sandbox preview toolbar, above app overlays
+     --z-skip-link     100   the keyboard skip-to-content link, always on top */
+:root {
+  --z-card-overlay: 1;
+  --z-floating-stack: 40;
+  --z-overlay: 50;
+  --z-preview-toolbar: 60;
+  --z-skip-link: 100;
+
+  /* Shared minimum height for a master/detail result pane (and its loading /
+     error placeholders) so the jobs, companies, talent, and applicant-pipeline
+     detail surfaces reserve the same space. Use `min-h-(--detail-pane-min-h)`. */
+  --detail-pane-min-h: 28rem;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Keep corner controls clear of Google-managed live anchors. */
+:root {
+  --board-floating-bottom: var(--board-ad-live-height, 0px);
+}

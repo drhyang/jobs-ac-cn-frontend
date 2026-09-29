@@ -1,0 +1,220 @@
+import {
+  parseCustomFieldSearch,
+  pickCustomFieldSearch,
+  type CustomFieldSearch,
+} from '@/lib/custom-field-filters';
+import {
+  pageSearchValue,
+  parsePageParam,
+  searchQueryString,
+  searchString,
+  type UrlSearchInput,
+  type UrlSearchValue,
+} from '@/lib/pagination';
+
+/** Frozen `/talent` query stored on a talent list. Matches the v1 wire. */
+export type TalentListFilters = {
+  q?: string;
+  skill?: string;
+  jobSearchStatus?: 'actively_looking' | 'open_to_offers' | 'not_looking';
+  languages?: string[];
+  openToRelocate?: boolean;
+  place?: string;
+  sort?: 'relevance' | 'newest';
+  seniority?: string;
+  permitCountry?: string;
+  interestedRole?: string;
+};
+
+/** Public candidate profile-field filters ride along as `cf.<key>`. */
+export interface TalentSearch extends CustomFieldSearch {
+  /** 1-based page used by directory pagination; page 1 drops from the URL. */
+  page?: number;
+  /** Candidate name or headline query. */
+  q?: string;
+  /** Free-form skill-name filter. */
+  skill?: string;
+  jobSearchStatus?: 'actively_looking' | 'open_to_offers' | 'not_looking';
+  languages?: string;
+  openToRelocate?: 'true' | 'false';
+  place?: string;
+  sort?: 'relevance' | 'newest';
+  seniority?: string;
+  permitCountry?: string;
+  interestedRole?: string;
+  /** Desktop detail-pane selection; the canonical public profile handle. */
+  selectedTalent?: string;
+  /** Active talent list id. Chrome only — not sent to GET /talent. */
+  list?: string;
+  /** Active sourced job id. Chrome only — directory rows come from the sourced GET. */
+  sourced?: string;
+}
+
+export type TalentListingSearch = Omit<TalentSearch, 'selectedTalent'>;
+
+function stringSearchValue(value: UrlSearchValue) {
+  return searchString(value)?.trim() || undefined;
+}
+
+const JOB_SEARCH_STATUSES = [
+  'actively_looking',
+  'open_to_offers',
+  'not_looking',
+] as const;
+
+function jobSearchStatusValue(
+  value: UrlSearchValue,
+): TalentSearch['jobSearchStatus'] {
+  const raw = stringSearchValue(value);
+  return JOB_SEARCH_STATUSES.find((status) => status === raw);
+}
+
+function relocateValue(value: UrlSearchValue): TalentSearch['openToRelocate'] {
+  const raw = stringSearchValue(value);
+  if (raw === 'true' || raw === 'false') return raw;
+  return undefined;
+}
+
+function sortValue(value: UrlSearchValue): TalentSearch['sort'] {
+  const raw = stringSearchValue(value);
+  if (raw === 'relevance' || raw === 'newest') return raw;
+  return undefined;
+}
+
+export function parseTalentSearch(search: UrlSearchInput): TalentSearch {
+  return {
+    q: searchQueryString(search.q),
+    skill: stringSearchValue(search.skill),
+    jobSearchStatus: jobSearchStatusValue(search.jobSearchStatus),
+    languages: stringSearchValue(search.languages),
+    openToRelocate: relocateValue(search.openToRelocate),
+    place: stringSearchValue(search.place),
+    sort: sortValue(search.sort),
+    seniority: stringSearchValue(search.seniority),
+    permitCountry: stringSearchValue(search.permitCountry),
+    interestedRole: stringSearchValue(search.interestedRole),
+    page: pageSearchValue(parsePageParam(search.page)),
+    selectedTalent: stringSearchValue(search.selectedTalent),
+    list: stringSearchValue(search.list),
+    sourced: stringSearchValue(search.sourced),
+    ...parseCustomFieldSearch(search),
+  };
+}
+
+/**
+ * The `/talent` search a header keyword/place submission opens. The active
+ * directory filters, `cf.*` profile-field filters included, carry over; the
+ * page and a sourced-job view reset.
+ */
+export function talentSearchFromHeader(
+  current: UrlSearchInput,
+  submission: { query: string | undefined; place: string | undefined },
+): TalentSearch {
+  return parseTalentSearch({
+    ...parseTalentSearch(current),
+    q: submission.query,
+    place: submission.place,
+    page: undefined,
+    sourced: undefined,
+  });
+}
+
+/** Listing request inputs. `list` and `sourced` are chrome, not GET /talent. */
+export function talentListingLoaderDeps(
+  search: TalentSearch,
+): TalentListingSearch {
+  return {
+    q: search.q,
+    skill: search.skill,
+    jobSearchStatus: search.jobSearchStatus,
+    languages: search.languages,
+    openToRelocate: search.openToRelocate,
+    place: search.place,
+    sort: search.sort,
+    seniority: search.seniority,
+    permitCountry: search.permitCountry,
+    interestedRole: search.interestedRole,
+    page: search.page,
+    ...pickCustomFieldSearch(search),
+  };
+}
+
+function languageNames(value: string | undefined): string[] | undefined {
+  if (!value) return undefined;
+  const names = value
+    .split(',')
+    .map((name) => name.trim())
+    .filter(Boolean);
+  return names.length > 0 ? names : undefined;
+}
+
+/** Stored list predicate. Drops pagination and the selected profile pane. */
+export function talentSearchToListFilters(
+  search: TalentSearch,
+): TalentListFilters {
+  const languages = languageNames(search.languages);
+  const filters: TalentListFilters = {};
+  if (search.q) filters.q = search.q;
+  if (search.skill) filters.skill = search.skill;
+  if (search.jobSearchStatus) filters.jobSearchStatus = search.jobSearchStatus;
+  if (languages) filters.languages = languages;
+  if (search.openToRelocate) {
+    filters.openToRelocate = search.openToRelocate === 'true';
+  }
+  if (search.place) filters.place = search.place;
+  if (search.sort) filters.sort = search.sort;
+  if (search.seniority) filters.seniority = search.seniority;
+  if (search.permitCountry) filters.permitCountry = search.permitCountry;
+  if (search.interestedRole) filters.interestedRole = search.interestedRole;
+  return filters;
+}
+
+/** Hydrate a saved list back into `/talent` search params. */
+export function listFiltersToTalentSearch(
+  filters: TalentListFilters,
+): TalentListingSearch {
+  return {
+    q: filters.q,
+    skill: filters.skill,
+    jobSearchStatus: filters.jobSearchStatus,
+    languages: filters.languages?.join(','),
+    openToRelocate:
+      filters.openToRelocate === undefined
+        ? undefined
+        : filters.openToRelocate
+          ? 'true'
+          : 'false',
+    place: filters.place,
+    sort: filters.sort,
+    seniority: filters.seniority,
+    permitCountry: filters.permitCountry,
+    interestedRole: filters.interestedRole,
+  };
+}
+
+/** Seed a job-bound list with the header keyword (title) and current location. */
+export function filtersFromJob(
+  job: { title: string },
+  current?: Pick<TalentListFilters, 'place'>,
+): TalentListFilters {
+  const q = job.title.trim();
+  const filters: TalentListFilters = {};
+  if (q) filters.q = q;
+  if (current?.place) filters.place = current.place;
+  return filters;
+}
+
+/** Drop a trailing " list" so bound lists read like the job title. */
+export function talentListDisplayName(name: string): string {
+  const trimmed = name.trim();
+  const withoutSuffix = trimmed.replace(/\s+list$/i, '').trim();
+  return withoutSuffix.length > 0 ? withoutSuffix : trimmed;
+}
+
+/** Stable compare for silent list-filter autosave. */
+export function talentListFiltersEqual(
+  left: TalentListFilters,
+  right: TalentListFilters,
+): boolean {
+  return JSON.stringify(left) === JSON.stringify(right);
+}

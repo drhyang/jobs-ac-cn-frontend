@@ -1,0 +1,56 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cavuno-shadcn-ui-job-board-template",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "./src/server.ts",
+  // COMMITTED DEFAULT: a public real-data reference board, shared with the
+  // other Cavuno starters, so `pnpm dev` shows real jobs on a fresh clone.
+  //
+  // SWAP CAVUNO_BOARD BEFORE YOU DEPLOY. Leaving it serves the reference
+  // board's jobs, companies, SEO and robots.txt from YOUR domain — the app
+  // does not notice, because it only checks that the var is set. `pnpm run
+  // deploy` refuses while this key is here (scripts/check-board-key.mjs);
+  // a bare `wrangler deploy` does not, so swap it, don't rely on the gate.
+  "vars": {
+    "CAVUNO_API_URL": "https://api.cavuno.com",
+    // replace with your board's pk_ before deploy
+    "CAVUNO_BOARD": "pk_d9ce40a106227b615ec710de3f3d73dc",
+  },
+  "observability": {
+    "enabled": true,
+  },
+  "upload_source_maps": true,
+  /**
+   * Smart Placement
+   * https://developers.cloudflare.com/workers/configuration/smart-placement/#smart-placement
+   */
+  // "placement": {  "mode": "smart" }
+  /**
+   * Bindings
+   * Bindings allow your Worker to interact with resources on the Cloudflare Developer Platform, including
+   * databases, object storage, AI inference, real-time communication and more.
+   * https://developers.cloudflare.com/workers/runtime-apis/bindings/
+   */
+  /**
+   * Environment Variables
+   * https://developers.cloudflare.com/workers/wrangler/configuration/#environment-variables
+   * Note: Use secrets to store sensitive data.
+   * https://developers.cloudflare.com/workers/configuration/secrets/
+   */
+  // "vars": {  "MY_VARIABLE": "production_value" }
+  /**
+   * Static Assets
+   * https://developers.cloudflare.com/workers/static-assets/binding/
+   */
+  // "assets": {  "directory": "./public/",  "binding": "ASSETS" }
+  /**
+   * Service Bindings (communicate between multiple Workers)
+   * https://developers.cloudflare.com/workers/wrangler/configuration/#service-bindings
+   */
+  // "services": [  {   "binding": "MY_SERVICE",   "service": "my-service"  } ]
+}
