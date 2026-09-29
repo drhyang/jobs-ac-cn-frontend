@@ -22,15 +22,20 @@ export function ContactForm() {
     formData.append('access_key', WEB3FORMS_ACCESS_KEY);
 
     const visitorSubject =
-    formData.get('subject')?.toString().trim() || '';
+      formData.get('subject')?.toString().trim() || '';
     
     const visitorName =
-    formData.get('name')?.toString().trim() || '';
+      formData.get('name')?.toString().trim() || '';
+    
+    const visitorEmail =
+      formData.get('email')?.toString().trim() || '';
     
     formData.set(
       'subject',
       `${visitorSubject} - ${visitorName}`,
     );
+
+    formData.set('replyto', visitorEmail);
 
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
