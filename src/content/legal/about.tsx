@@ -4,29 +4,98 @@ import type { LegalLocale, LegalPageContent } from './types';
 
 /** Titles match `breadcrumbs_about` per locale so h1 / title / crumb agree. */
 export const aboutContent = {
-  en: {
-    placeholder: true,
-    title: 'About',
+    en: {
+    placeholder: false,
+    title: 'About Jobs.ac.cn',
     description:
-      'Placeholder about page. Replace this description and body before launch.',
+      'Jobs.ac.cn connects China’s institutions with global academic and professional talent.',
     Body: function AboutBodyEn() {
       return (
         <>
-          <LegalPlaceholderCallout />
-          <h2>Who we are</h2>
+          <h2>About Jobs.ac.cn</h2>
+          <h3>Connecting China’s institutions with global talent</h3>
           <p>
-            Replace this section with a short introduction to your organization
-            or board.
+            Jobs.ac.cn is a specialist platform for academic and professional
+            recruitment, connecting universities, research institutes,
+            international campuses, and other academic organisations in China
+            with talent from around the world.
           </p>
-          <h2>What this board is for</h2>
           <p>
-            Replace this section with the purpose of the board and who it
-            serves.
+            We provide an accessible platform for institutions to promote
+            opportunities and for academic and professional talent to discover
+            positions that match their expertise, experience, and career goals.
           </p>
-          <h2>How to contact us</h2>
+
+          <h2>What we do</h2>
           <p>
-            Replace this section with the public contact details you want
-            candidates and employers to use.
+            We help academic and research institutions expand their recruitment
+            reach through international recruitment and professional talent
+            solutions.
+          </p>
+          <p>
+            Our platform enables institutions to promote academic and
+            professional vacancies and helps candidates discover opportunities
+            across disciplines, functions, and locations.
+          </p>
+
+          <h3>Job promotion</h3>
+          <p>
+            Increase the visibility of academic and professional vacancies and
+            reach qualified candidates through targeted promotion.
+          </p>
+
+          <h3>Employer of Record</h3>
+          <p>
+            Support the employment of international talent with local payroll
+            and compliance support.
+          </p>
+
+          <h3>Executive search</h3>
+          <p>
+            Identify and engage qualified candidates for academic and
+            professional positions.
+          </p>
+
+          <h2>Our values</h2>
+          <p>
+            Our work is guided by professionalism, integrity, a global
+            perspective, and accessibility.
+          </p>
+
+          <h3>Professionalism</h3>
+          <p>
+            We provide a reliable and professional experience for institutions
+            and talent.
+          </p>
+
+          <h3>Integrity</h3>
+          <p>
+            We promote accuracy, transparency, and responsible communication
+            across our platform.
+          </p>
+
+          <h3>Global perspective</h3>
+          <p>
+            We connect institutions and talent across borders, cultures, and
+            academic communities.
+          </p>
+
+          <h3>Accessibility</h3>
+          <p>
+            We make academic and professional opportunities easier to discover
+            and access.
+          </p>
+
+          <h2>Connect with global talent</h2>
+          <p>
+            Whether you are an institution looking to recruit or a professional
+            looking for opportunities, Jobs.ac.cn helps make meaningful
+            connections across borders.
+          </p>
+          <p>
+            <a href="/jobs">Browse jobs</a>
+            {' · '}
+            <a href="/post">Post a job</a>
           </p>
         </>
       );
