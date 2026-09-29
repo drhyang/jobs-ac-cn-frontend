@@ -5,21 +5,23 @@ import {
   type ReactNode,
 } from 'react';
 
-import { companyMarketPath } from '@cavuno/board/paths';
-import { Link } from '@tanstack/react-router';
-
 import type { AdRailProps } from './ad-rail';
 import { cn } from '@/lib/utils';
-import { m } from '@/paraglide/messages';
 
 export type SearchResultsLayoutCompanyProps = Omit<
   ComponentPropsWithoutRef<'div'>,
   'children'
 > & {
   list: ReactNode;
-  markets: Array<{ slug: string; name: string }>;
+  detail: ReactNode;
   startAd?: ReactElement<AdRailProps>;
   endAd?: ReactElement<AdRailProps>;
+};
+
+type SearchResultsToolbarProps = {
+  startAd?: ReactElement<AdRailProps>;
+  endAd?: ReactElement<AdRailProps>;
+  children: ReactNode;
 };
 
 function frameClassName(hasStartAd: boolean, hasEndAd: boolean) {
@@ -38,10 +40,36 @@ function frameClassName(hasStartAd: boolean, hasEndAd: boolean) {
   );
 }
 
-/** Responsive single-pane company results with a dedicated Markets sidebar and optional outer advertising rails. */
+/** Keeps filters aligned with the result core as advertising rails appear. */
+export function SearchResultsToolbar({
+  startAd,
+  endAd,
+  children,
+}: SearchResultsToolbarProps) {
+  const hasStartAd = startAd !== undefined;
+  const hasEndAd = endAd !== undefined;
+
+  return (
+    <div
+      data-slot="search-results-toolbar"
+      data-start-ad={hasStartAd}
+      data-end-ad={hasEndAd}
+      className={cn(frameClassName(hasStartAd, hasEndAd), 'px-4')}
+    >
+      <div
+        data-slot="search-results-toolbar-core"
+        className={cn('min-w-0 py-3', hasStartAd && 'min-[1600px]:col-start-2')}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+/** Responsive single-pane listing-sidebar geometry with optional outer advertising rails. */
 export function SearchResultsLayoutCompany({
   list,
-  markets,
+  detail,
   startAd,
   endAd,
   className,
@@ -63,39 +91,18 @@ export function SearchResultsLayoutCompany({
       )}
     >
       {startAd ? cloneElement(startAd, { side: 'start' }) : null}
+
       <div
-        data-slot="search-results-company-core"
+        data-slot="search-results-core"
         className={cn(
-          'grid w-full max-w-full min-w-0 grid-cols-1 md:h-full md:min-h-0 md:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem]',
+          'grid w-full max-w-full min-w-0 grid-cols-1 md:h-full md:min-h-0 md:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_24rem]',
           hasStartAd && 'min-[1600px]:col-start-2',
         )}
       >
         {list}
-        <aside
-          aria-label={m.companiesIndex_browseByMarketHeading()}
-          data-slot="search-results-company-markets"
-          className="hidden min-w-0 overflow-y-auto border-l md:block"
-        >
-          <div className="space-y-3 p-5">
-            <h2 className="text-foreground text-sm font-semibold">
-              {m.companiesIndex_browseByMarketHeading()}
-            </h2>
-            <nav aria-label={m.companiesIndex_browseByMarketHeading()}>
-              <div className="flex flex-col gap-1">
-                {markets.map((market) => (
-                  <Link
-                    key={market.slug}
-                    to={companyMarketPath(market.slug)}
-                    className="text-muted-foreground hover:bg-muted hover:text-foreground rounded-md px-2 py-1.5 text-sm transition-colors"
-                  >
-                    {market.name}
-                  </Link>
-                ))}
-              </div>
-            </nav>
-          </div>
-        </aside>
+        {detail}
       </div>
+
       {endAd ? cloneElement(endAd, { side: 'end' }) : null}
     </div>
   );
