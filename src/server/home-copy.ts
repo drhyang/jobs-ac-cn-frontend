@@ -87,11 +87,18 @@ export function resolveHomeCopy(
       blog,
       m.home_viewAllBlogLabel(),
     ),
-    metaTitle: resolveText(copy.metaTitle, common, m.home_heroHeadline()),
-    metaDescription: resolveText(
-      copy.metaDescription ?? m.home_heroSupporting(),
-      common,
-      '',
-    ),
+    metaTitle:
+      getLocale() === 'zh-cn'
+        ? 'Jobs.ac.cn - 中国学术人才网'
+        : resolveText(copy.metaTitle, common, m.home_heroHeadline()),
+
+    metaDescription:
+      getLocale() === 'zh-cn'
+        ? '寻找中国高校、科研院所及其他学术机构的教学、科研、行政和专业职位。'
+        : resolveText(
+            copy.metaDescription ?? m.home_heroSupporting(),
+            common,
+            '',
+        ),
   };
 }
