@@ -46,7 +46,7 @@ function asJsonObjects<T>(value: T): JsonObject[] {
 /** Job cards on the landing rail. Category tiles come from the taxonomy
  * collection (live `jobCount`), not from `relatedSearches` on this page. */
 const HOME_JOB_RAIL_LIMIT = 8;
-const HOME_CATEGORY_LIMIT = 100;
+const HOME_CATEGORY_LIMIT = 20;
 
 export const getHomePage = createServerFn({ method: 'GET' })
   .middleware([boardAccessMiddleware])
@@ -71,8 +71,6 @@ export const getHomePage = createServerFn({ method: 'GET' })
           // forwarded on the query string.
           {
             limit: HOME_CATEGORY_LIMIT,
-            parentId: 'null',
-            sort: 'name',
           } as TaxonomyListQuery,
           { headers },
         )
