@@ -293,15 +293,7 @@ export default function Footer({
   // ── About ──
   const aboutLinks: FooterLink[] = [
     { href: '/about', label: copy.footer.aboutLabel },
-    ...(footer?.contactEmail
-      ? [
-          {
-            href: `mailto:${footer.contactEmail}`,
-            label: copy.footer.contactLabel,
-            external: true,
-          },
-        ]
-      : []),
+    { href: '/contact', label: copy.footer.contactLabel },
     ...(footer?.websiteUrl
       ? [
           {
