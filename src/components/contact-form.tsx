@@ -55,7 +55,7 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="not-typeset space-y-6">
       <div>
         <label htmlFor="name" className="mb-2 block text-sm font-medium">
-          Name
+          Name <span className="text-destructive">*</span>
         </label>
         <Input
           id="name"
@@ -69,7 +69,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="email" className="mb-2 block text-sm font-medium">
-          Email address
+          Email address <span className="text-destructive">*</span>
         </label>
         <Input
           id="email"
@@ -83,7 +83,7 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="subject" className="mb-2 block text-sm font-medium">
-          Subject
+          Subject <span className="text-destructive">*</span>
         </label>
         <Input
           id="subject"
@@ -96,13 +96,13 @@ export function ContactForm() {
 
       <div>
         <label htmlFor="message" className="mb-2 block text-sm font-medium">
-          Message
+          Message <span className="text-destructive">*</span>
         </label>
         <Textarea
           id="message"
           name="message"
           required
-          rows={7}
+          className="min-h-40"
           placeholder="Write your message here..."
         />
       </div>
