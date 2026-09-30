@@ -493,7 +493,7 @@
   "commandDialog_searchPlaceholder": "Search for a command to run...",
   "commandDialog_title": "Command Palette",
   "common_closeLabel": "Close",
-  "companiesIndex_browseByMarketHeading": "Browse by market",
+  "companiesIndex_browseByMarketHeading": "通过雇主类型浏览",
   "companiesIndex_emptyText": "No companies yet.",
   "companiesIndex_filterNoMatchText": "No companies match these filters.",
   "companiesIndex_loadMoreLabel": "Load more",
