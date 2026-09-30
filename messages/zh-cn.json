@@ -2246,9 +2246,10 @@
   "ui_moreLabel": "More",
   "ui_sidebarDescription": "Displays the mobile sidebar.",
   "ui_sidebarTitle": "Sidebar",
-  "ui_sidebarToggleLabel": "Toggle sidebar"
-},
-{
+  "ui_sidebarToggleLabel": "Toggle sidebar",
+
+  
+"taxonomy":{
   "Arts": "艺术",
   "Business": "商科",
   "Communication": "传播学",
@@ -2484,4 +2485,6 @@
   "Library & Information Services": "图书馆与信息服务",
   "Events & Conferences": "活动与会议",
   "Management & Leadership": "管理与领导"
+}
+
 }
