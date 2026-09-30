@@ -655,8 +655,8 @@
   "cookieConsent_regionAriaLabel": "cookie consent",
   "cookieConsent_title": "We use cookies",
   "copyLink_ariaLabel": "copy link",
-  "copyLink_copiedLabel": "Copied",
-  "copyLink_copyLinkLabel": "Copy link",
+  "copyLink_copiedLabel": "已复制",
+  "copyLink_copyLinkLabel": "复制链接",
   "count_candidates": [
     {
       "declarations": [
