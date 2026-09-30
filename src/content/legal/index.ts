@@ -53,20 +53,21 @@ export const LEGAL_CONTENT = {
     'cookie-policy': cookiePolicyContent.es,
     impressum: impressumContent.es,
   },
-  'zh-cn': {
-    about: aboutContent.pl,
-    'privacy-policy': privacyPolicyContent.pl,
-    'terms-of-service': termsOfServiceContent.pl,
-    'cookie-policy': cookiePolicyContent.pl,
-    impressum: impressumContent.pl,
-  },
-  'zh-hk': {
-    about: aboutContent.nl,
-    'privacy-policy': privacyPolicyContent.nl,
-    'terms-of-service': termsOfServiceContent.nl,
-    'cookie-policy': cookiePolicyContent.nl,
-    impressum: impressumContent.nl,
-  },
+'zh-cn': {
+  about: aboutContent['zh-cn'],
+  'privacy-policy': privacyPolicyContent['zh-cn'],
+  'terms-of-service': termsOfServiceContent['zh-cn'],
+  'cookie-policy': cookiePolicyContent['zh-cn'],
+  impressum: impressumContent['zh-cn'],
+},
+
+'zh-hk': {
+  about: aboutContent['zh-hk'],
+  'privacy-policy': privacyPolicyContent['zh-hk'],
+  'terms-of-service': termsOfServiceContent['zh-hk'],
+  'cookie-policy': cookiePolicyContent['zh-hk'],
+  impressum: impressumContent['zh-hk'],
+},
 } satisfies Record<LegalLocale, Record<LegalPageType, LegalPageContent>>;
 
 /**
