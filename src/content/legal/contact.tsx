@@ -1,5 +1,3 @@
-import { getLocale } from '../paraglide/runtime';
-
 export type ContactFormContent = {
   name: string;
   email: string;
@@ -99,19 +97,3 @@ export const contactContent = {
     },
   },
 } satisfies Record<string, ContactContent>;
-
-const CONTACT_LOCALES = [
-  'en',
-  'zh-cn',
-  'zh-hk',
-] as const;
-
-function resolveContactLocale(locale: string) {
-  return (
-    CONTACT_LOCALES.find((candidate) => candidate === locale) ?? 'en'
-  );
-}
-
-export function resolveContactContent(): ContactContent {
-  return contactContent[resolveContactLocale(getLocale())];
-}
