@@ -607,7 +607,9 @@ export const getJobsLocationCategoryPage = createServerFn({ method: 'GET' })
           }),
         ),
         resolveOrNull(
-          board.taxonomy.categories.resolve(data.categorySlug, { headers }),
+          board.taxonomy.categories.resolve(data.categorySlug, {
+            headers: getTaxonomyHeaders(headers),
+          }),
         ),
         settled(
           board.jobs.list(
@@ -634,8 +636,13 @@ export const getJobsLocationCategoryPage = createServerFn({ method: 'GET' })
       }
       if (!listResult.ok) throw listResult.error;
       const list = listResult.value;
+
+      const categoryName =
+        m[`taxonomy.${category.canonicalSlug}` as keyof typeof m]?.() ??
+        category.displayName;
+
       const heading = m.locationCategoryPage_jobsHeading({
-        category: category.displayName,
+        category: categoryName,
         place: place.displayName,
       });
       // Hosted parity: Home > Jobs > country > … > place (linked) > category,
