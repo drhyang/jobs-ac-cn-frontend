@@ -122,7 +122,7 @@ export const privacyPolicyContent = {
       );
     },
   },
-  pl: {
+  'zh-cn': {
     placeholder: true,
     title: 'Polityka prywatności',
     description:
@@ -151,7 +151,7 @@ export const privacyPolicyContent = {
       );
     },
   },
-  nl: {
+  'zh-hk': {
     placeholder: true,
     title: 'Privacybeleid',
     description:
