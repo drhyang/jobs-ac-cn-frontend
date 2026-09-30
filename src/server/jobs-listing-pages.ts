@@ -294,7 +294,9 @@ export const getJobsCategoryPage = createServerFn({ method: 'GET' })
       // on client-side navigation) in front of the listing + SEO batch.
       const [category, listResult, seo] = await Promise.all([
         resolveOrNull(
-          board.taxonomy.categories.resolve(data.categorySlug, { headers }),
+          board.taxonomy.categories.resolve(data.categorySlug, {
+  headers: getTaxonomyHeaders(headers),
+}),
         ),
         settled(
           board.jobs.list(
