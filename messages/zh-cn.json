@@ -626,8 +626,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} 雇主",
-        "countPlural=*": "{countLabel} 雇主"
+        "countPlural=one": "{countLabel} 家雇主",
+        "countPlural=*": "{countLabel} 家雇主"
       }
     }
   ],
