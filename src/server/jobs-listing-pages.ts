@@ -521,7 +521,11 @@ export const getJobsLocationPage = createServerFn({ method: 'GET' })
         seoBase(),
         // Breadcrumb enrichment only: the place directory carries the
         // ancestor chain; on failure the trail degrades to the place itself.
-        board.taxonomy.places.list(undefined, { headers }).catch(() => null),
+        board.taxonomy.places
+          .list(undefined, {
+          headers: getTaxonomyHeaders(headers),
+        })
+          .catch(() => null),
       ]);
       if (!place) return { kind: 'not_found' as const };
       if (place.redirectTo) {
