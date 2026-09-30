@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+
 import { cn } from '@/lib/utils';
 
 const WORDS = [
@@ -34,36 +35,138 @@ export function DitherCanvas({
 }: {
   className?: string;
 }) {
-  const [colour, setColour] = useState('#335c99');
+  const [colour, setColour] = useState('rgb(40, 70, 110)');
+
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   const words = useMemo<Word[]>(
-    () =>
-      WORDS.map((text, index) => ({
-        text,
-        x: [
-          8, 62, 72, 18,
-          84, 42, 68, 88,
-          35, 5, 55, 78,
-        ][index],
-        y: [
-          12, 10, 30, 78,
-          45, 72, 18, 62,
-          82, 55, 88, 75,
-        ][index],
-        size: [
-          22, 36, 26, 20,
-          28, 24, 18, 30,
-          22, 18, 26, 24,
-        ][index],
-        delay: index * -3,
-        duration: 28 + (index % 5) * 5,
-        rotate: [-5, 4, -3, 6][index % 4],
-        opacity: 0.035 + (index % 4) * 0.015,
-      })),
+    () => [
+      {
+        text: 'Research',
+        x: 8,
+        y: 12,
+        size: 24,
+        delay: -5,
+        duration: 42,
+        rotate: -4,
+        opacity: 0.05,
+      },
+      {
+        text: 'University',
+        x: 58,
+        y: 8,
+        size: 38,
+        delay: -12,
+        duration: 55,
+        rotate: 3,
+        opacity: 0.045,
+      },
+      {
+        text: 'Scholar',
+        x: 48,
+        y: 62,
+        size: 30,
+        delay: -18,
+        duration: 48,
+        rotate: -3,
+        opacity: 0.05,
+      },
+      {
+        text: 'Professor',
+        x: 72,
+        y: 82,
+        size: 28,
+        delay: -8,
+        duration: 50,
+        rotate: 4,
+        opacity: 0.045,
+      },
+      {
+        text: 'Science',
+        x: 82,
+        y: 35,
+        size: 26,
+        delay: -20,
+        duration: 44,
+        rotate: -5,
+        opacity: 0.05,
+      },
+      {
+        text: 'Faculty',
+        x: 2,
+        y: 45,
+        size: 20,
+        delay: -15,
+        duration: 38,
+        rotate: 5,
+        opacity: 0.04,
+      },
+      {
+        text: 'Innovation',
+        x: 62,
+        y: 28,
+        size: 22,
+        delay: -25,
+        duration: 46,
+        rotate: -2,
+        opacity: 0.045,
+      },
+      {
+        text: 'Talent',
+        x: 88,
+        y: 15,
+        size: 24,
+        delay: -10,
+        duration: 52,
+        rotate: 3,
+        opacity: 0.05,
+      },
+      {
+        text: 'Knowledge',
+        x: 38,
+        y: 85,
+        size: 22,
+        delay: -22,
+        duration: 45,
+        rotate: -4,
+        opacity: 0.04,
+      },
+      {
+        text: 'Laboratory',
+        x: 4,
+        y: 78,
+        size: 18,
+        delay: -30,
+        duration: 56,
+        rotate: 3,
+        opacity: 0.035,
+      },
+      {
+        text: 'Education',
+        x: 78,
+        y: 60,
+        size: 20,
+        delay: -14,
+        duration: 43,
+        rotate: -3,
+        opacity: 0.04,
+      },
+      {
+        text: 'PhD',
+        x: 52,
+        y: 88,
+        size: 26,
+        delay: -35,
+        duration: 60,
+        rotate: 4,
+        opacity: 0.045,
+      },
+    ],
     [],
   );
 
   useEffect(() => {
+    // Resolve theme foreground colour
     const span = document.createElement('span');
 
     span.style.color = 'var(--foreground)';
@@ -71,13 +174,30 @@ export function DitherCanvas({
 
     document.body.appendChild(span);
 
-    const value = getComputedStyle(span).color;
+    const resolved = getComputedStyle(span).color;
 
     span.remove();
 
-    if (value) {
-      setColour(value);
+    if (resolved) {
+      setColour(resolved);
     }
+
+    // Reduced motion support
+    const media = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    );
+
+    setReducedMotion(media.matches);
+
+    const listener = () => {
+      setReducedMotion(media.matches);
+    };
+
+    media.addEventListener('change', listener);
+
+    return () => {
+      media.removeEventListener('change', listener);
+    };
   }, []);
 
   return (
@@ -91,38 +211,47 @@ export function DitherCanvas({
       {words.map((word) => (
         <span
           key={word.text}
-          className="absolute select-none whitespace-nowrap font-serif"
+          className="absolute select-none whitespace-nowrap"
           style={{
             left: `${word.x}%`,
             top: `${word.y}%`,
-            fontSize: `${word.size}px`,
-            color: colour,
-            opacity: word.opacity,
-            transform: `rotate(${word.rotate}deg)`,
-            animation: `academicFloat ${word.duration}s ease-in-out infinite`,
-            animationDelay: `${word.delay}s`,
           }}
         >
-          {word.text}
+          <span
+            className="block font-serif"
+            style={
+              {
+                color,
+                opacity: word.opacity,
+                fontSize: `${word.size}px`,
+                '--rotate': `${word.rotate}deg`,
+                animation: reducedMotion
+                  ? undefined
+                  : `academicFloat ${word.duration}s ease-in-out infinite`,
+                animationDelay: `${word.delay}s`,
+              } as React.CSSProperties
+            }
+          >
+            {word.text}
+          </span>
         </span>
       ))}
 
       <style jsx>{`
         @keyframes academicFloat {
           0% {
-            translate: 0 0;
+            transform: translate3d(0, 0, 0)
+              rotate(var(--rotate));
           }
-          50% {
-            translate: 12px -8px;
-          }
-          100% {
-            translate: 0 0;
-          }
-        }
 
-        @media (prefers-reduced-motion: reduce) {
-          span {
-            animation: none !important;
+          50% {
+            transform: translate3d(18px, -12px, 0)
+              rotate(var(--rotate));
+          }
+
+          100% {
+            transform: translate3d(0, 0, 0)
+              rotate(var(--rotate));
           }
         }
       `}</style>
