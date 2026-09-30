@@ -566,7 +566,7 @@
   "companyJobs_heading": "Jobs at {company}",
   "companyJobs_metaDescription": "浏览{company}在{boardName}的招聘职位。",
   "companyJobs_metaTitle": "{company}招聘职位",
-  "companyJobs_searchPlaceholderText": "搜索职位（英文）…",
+  "companyJobs_searchPlaceholderText": "搜索职位(英文)…",
   "companySalaries_categoryAtCompanyLabel": "{category} at {company}",
   "companySalaries_categoryHeading": "{category} salaries at {company}",
   "companySalaries_categoryMetaDescriptionEmpty": "{category} salary data at {company}.",
@@ -1330,15 +1330,15 @@
   "jobSearch_headingJobs": "Jobs",
   "jobSearch_initialEmptyText": "There are no open jobs yet.",
   "jobSearch_keywordLabel": "Keyword",
-  "jobSearch_keywordPlaceholder": "Search jobs…",
-  "jobSearch_loadMoreLabel": "Load more",
-  "jobSearch_locationLabel": "Location",
-  "jobSearch_locationPlaceholder": "City or region",
+  "jobSearch_keywordPlaceholder": "搜索职位(英文)…",
+  "jobSearch_loadMoreLabel": "加载更多",
+  "jobSearch_locationLabel": "工作地点",
+  "jobSearch_locationPlaceholder": "城市或地区",
   "jobSearch_noJobsMatchText": "No jobs match — try clearing a filter.",
   "jobSearch_noMatchingResultsHeading": "No jobs match your search",
   "jobSearch_queryEmptyText": "No jobs match this search. Try another keyword or location.",
-  "jobSearch_resetFiltersAction": "Reset filters",
-  "jobSearch_resetLabel": "Reset",
+  "jobSearch_resetFiltersAction": "重置筛选标准",
+  "jobSearch_resetLabel": "重置",
   "jobSearch_resultsCount": [
     {
       "declarations": [
@@ -1348,8 +1348,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} job",
-        "countPlural=*": "{countLabel} jobs"
+        "countPlural=one": "{countLabel} 职位",
+        "countPlural=*": "{countLabel} 职位"
       }
     }
   ],
@@ -1375,7 +1375,7 @@
   "jobSearch_selectedJobRegionLabel": "Selected job",
   "jobSearch_seniorityPlaceholder": "Any seniority",
   "jobSearch_senioritySelectedCount": "{count} selected",
-  "jobSearch_sortPlaceholder": "Sort",
+  "jobSearch_sortPlaceholder": "排序",
   "jobSearch_typePlaceholder": "Type",
   "jobSearch_unlockMoreLabel": "Unlock more roles",
   "jobSearch_viewFullJobLabel": "View full job",
@@ -2128,7 +2128,7 @@
   "talentFilters_seniorityLabel": "Seniority",
   "talentFilters_skillLabel": "Skill",
   "talentFilters_sortBestMatch": "Best Match",
-  "talentFilters_sortLabel": "Sort",
+  "talentFilters_sortLabel": "排序",
   "talentFilters_sortNewest": "Newest",
   "talentFilters_statusActive": "Actively looking",
   "talentFilters_statusLabel": "Job search status",
