@@ -1,5 +1,5 @@
 import { getLocale } from '../../paraglide/runtime';
-import { contactContent } from '../contact';
+import { contactContent } from './contact';
 import { aboutContent } from './about';
 import { cookiePolicyContent } from './cookie-policy';
 import { impressumContent } from './impressum';
