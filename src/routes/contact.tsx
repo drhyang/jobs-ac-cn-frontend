@@ -1,10 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router';
 
-import { ContactForm } from '../components/contact-form';
-import { resolveStaticContent } from '../content/legal';
-
-import { Prose } from '@/components/prose';
+import { ContactForm } from '@/components/contact-form';
 import { PageLayout } from '@/components/layout/page-layout';
+import { Prose } from '@/components/prose';
+import { resolveStaticContent } from '@/content/legal';
 
 export const Route = createFileRoute('/contact')({
   staticData: { fullBleed: true, ownsMain: true },
