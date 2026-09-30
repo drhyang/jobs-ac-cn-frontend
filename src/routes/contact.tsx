@@ -2,7 +2,6 @@ import { createFileRoute } from '@tanstack/react-router';
 
 import { ContactForm } from '@/components/contact-form';
 import { PageLayout } from '@/components/layout/page-layout';
-import { Prose } from '@/components/prose';
 import { resolveStaticContent } from '@/content/legal';
 
 export const Route = createFileRoute('/contact')({
@@ -15,27 +14,32 @@ function ContactPage() {
 
   return (
     <PageLayout>
-      <div className="mx-auto w-full max-w-3xl">
-        <Prose as="article" dir={undefined}>
-          <h1 dir="auto">{content.title}</h1>
+      <div
+        className="typeset typeset-content mx-auto w-full max-w-3xl"
+        dir="auto"
+      >
+        <h1 dir="auto">{content.title}</h1>
 
-          <div dir="auto">
-            <p>{content.intro}</p>
+        <p dir="auto">{content.intro}</p>
 
-            <h2>{content.jobEnquiriesTitle}</h2>
-            <p>{content.jobEnquiriesText}</p>
+        <section>
+          <h2 dir="auto">{content.jobEnquiriesTitle}</h2>
+          <p dir="auto">{content.jobEnquiriesText}</p>
+        </section>
 
-            <h2>{content.employerEnquiriesTitle}</h2>
-            <p>{content.employerEnquiriesText}</p>
+        <section>
+          <h2 dir="auto">{content.employerEnquiriesTitle}</h2>
+          <p dir="auto">{content.employerEnquiriesText}</p>
+        </section>
 
-            <h2>{content.sendMessageTitle}</h2>
-            <p>{content.sendMessageText}</p>
-          </div>
+        <section>
+          <h2 dir="auto">{content.sendMessageTitle}</h2>
+          <p dir="auto">{content.sendMessageText}</p>
 
           <div className="not-typeset mt-6">
             <ContactForm copy={content.form} />
           </div>
-        </Prose>
+        </section>
       </div>
     </PageLayout>
   );
