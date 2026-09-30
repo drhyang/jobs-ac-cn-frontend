@@ -1,25 +1,18 @@
 import { useState } from 'react';
 
-import { useRouterState } from '@tanstack/react-router';
-
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 const WEB3FORMS_ACCESS_KEY = '98cd78ca-11bd-4824-9f87-972c90e72337';
 
-export function ContactForm() {
-  const pathname = useRouterState({
-    select: (state) => state.location.pathname,
-  });
+type ContactLocale = 'en' | 'zh-cn' | 'zh-hk';
 
-  const locale =
-    pathname === '/zh-cn' || pathname.startsWith('/zh-cn/')
-      ? 'zh-cn'
-      : pathname === '/zh-hk' || pathname.startsWith('/zh-hk/')
-        ? 'zh-hk'
-        : 'en';
+type ContactFormProps = {
+  locale: ContactLocale;
+};
 
+export function ContactForm({ locale }: ContactFormProps) {
   const copy =
     locale === 'zh-cn'
       ? {
