@@ -439,7 +439,9 @@ export const getJobsLocationsIndexPage = createServerFn({ method: 'GET' })
     gatedRead(context, async (headers) => {
       const board = getBoard();
       const [places, seo] = await Promise.all([
-        board.taxonomy.places.list(undefined, { headers }),
+        board.taxonomy.places.list(undefined, {
+          headers: getTaxonomyHeaders(headers),
+        }),
         seoBase(),
       ]);
       const head = listingHead({
