@@ -369,6 +369,7 @@ export function HomeLanding({
                   <li key={vm.id}>
                     <JobCard
                       vm={vm}
+                      compact
                       action={
                         <SaveJobButton
                           jobId={vm.id}
