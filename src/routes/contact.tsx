@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { ContactForm } from '../components/contact-form';
-import { resolveContactContent } from '../content/legal';
+import { resolveStaticContent } from '../content/legal';
 
 import { PageLayout } from '@/components/layout/page-layout';
 
