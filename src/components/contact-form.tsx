@@ -1,64 +1,18 @@
 import { useState, type FormEvent } from 'react';
 
+import type { ContactFormContent } from '../content/legal/contact';
+
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 
 const WEB3FORMS_ACCESS_KEY = '98cd78ca-11bd-4824-9f87-972c90e72337';
 
-type ContactLocale = 'en' | 'zh-cn' | 'zh-hk';
-
 type ContactFormProps = {
-  locale: ContactLocale;
+  copy: ContactFormContent;
 };
 
-export function ContactForm({ locale }: ContactFormProps) {
-  const copy =
-    locale === 'zh-cn'
-      ? {
-          name: '姓名',
-          namePlaceholder: '您的姓名',
-          email: '电子邮件地址',
-          emailPlaceholder: '您的电子邮件地址',
-          subject: '主题',
-          subjectPlaceholder: '我们可以为您提供什么帮助？',
-          message: '留言',
-          messagePlaceholder: '请在此输入您的留言……',
-          success: '感谢您，您的留言已成功发送。',
-          error: '抱歉，您的留言未能发送。请重试。',
-          sending: '发送中……',
-          send: '发送留言',
-        }
-      : locale === 'zh-hk'
-        ? {
-            name: '姓名',
-            namePlaceholder: '您的姓名',
-            email: '電郵地址',
-            emailPlaceholder: '您的電郵地址',
-            subject: '主題',
-            subjectPlaceholder: '我們可以為您提供甚麼協助？',
-            message: '留言',
-            messagePlaceholder: '請在此輸入您的留言……',
-            success: '多謝您，您的留言已成功發送。',
-            error: '抱歉，您的留言未能發送。請重試。',
-            sending: '發送中……',
-            send: '發送留言',
-          }
-        : {
-            name: 'Name',
-            namePlaceholder: 'Your name',
-            email: 'Email address',
-            emailPlaceholder: 'Your email address',
-            subject: 'Subject',
-            subjectPlaceholder: 'What can we help you with?',
-            message: 'Message',
-            messagePlaceholder: 'Write your message here...',
-            success: 'Thank you. Your message has been sent successfully.',
-            error: 'Sorry, your message could not be sent. Please try again.',
-            sending: 'Sending…',
-            send: 'Send message',
-          };
-
+export function ContactForm({ copy }: ContactFormProps) {
   const [status, setStatus] = useState<
     'idle' | 'submitting' | 'success' | 'error'
   >('idle');
@@ -183,7 +137,7 @@ export function ContactForm({ locale }: ContactFormProps) {
       ) : null}
 
       <Button type="submit" disabled={status === 'submitting'}>
-        {status === 'submitting' ? copy.sending : copy.send}
+        {status === 'submitting' ? copy.sending : copy.submit}
       </Button>
     </form>
   );
