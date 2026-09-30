@@ -6,8 +6,7 @@ export type LegalPageType =
   | 'privacy-policy'
   | 'terms-of-service'
   | 'cookie-policy'
-  | 'impressum'
-  | 'contact';
+  | 'impressum';
 
 /** Viewer chrome locales the legal scaffolds ship with. */
 export type LegalLocale = 'en' | 'de' | 'fr' | 'es' | 'zh-cn' | 'zh-hk';
