@@ -36,9 +36,14 @@ export const Route = createFileRoute('/jobs/$keyword')({
 function CategoryPage() {
   const { category, list, relatedSearches } = Route.useLoaderData();
   const search = Route.useSearch();
+ 
+  const categoryName =
+    m[`taxonomy.${category.canonicalSlug}` as keyof typeof m]?.() ??
+    category.displayName;
+
   return (
     <ProgrammaticJobsView
-      heading={m.categoryPage_jobsHeading({ category: category.displayName })}
+      heading={m.categoryPage_jobsHeading({ category: categoryName })}
       count={list.count}
       gatedCount={list.gatedCount}
       jobs={list.data}
