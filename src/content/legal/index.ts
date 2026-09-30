@@ -1,4 +1,5 @@
 import { getLocale } from '../../paraglide/runtime';
+import { contactContent } from '../contact';
 import { aboutContent } from './about';
 import { cookiePolicyContent } from './cookie-policy';
 import { impressumContent } from './impressum';
@@ -53,22 +54,36 @@ export const LEGAL_CONTENT = {
     'cookie-policy': cookiePolicyContent.es,
     impressum: impressumContent.es,
   },
-'zh-cn': {
-  about: aboutContent['zh-cn'],
-  'privacy-policy': privacyPolicyContent['zh-cn'],
-  'terms-of-service': termsOfServiceContent['zh-cn'],
-  'cookie-policy': cookiePolicyContent['zh-cn'],
-  impressum: impressumContent['zh-cn'],
-},
-
-'zh-hk': {
-  about: aboutContent['zh-hk'],
-  'privacy-policy': privacyPolicyContent['zh-hk'],
-  'terms-of-service': termsOfServiceContent['zh-hk'],
-  'cookie-policy': cookiePolicyContent['zh-hk'],
-  impressum: impressumContent['zh-hk'],
-},
+  'zh-cn': {
+    about: aboutContent['zh-cn'],
+    'privacy-policy': privacyPolicyContent['zh-cn'],
+    'terms-of-service': termsOfServiceContent['zh-cn'],
+    'cookie-policy': cookiePolicyContent['zh-cn'],
+    impressum: impressumContent['zh-cn'],
+  },
+  'zh-hk': {
+    about: aboutContent['zh-hk'],
+    'privacy-policy': privacyPolicyContent['zh-hk'],
+    'terms-of-service': termsOfServiceContent['zh-hk'],
+    'cookie-policy': cookiePolicyContent['zh-hk'],
+    impressum: impressumContent['zh-hk'],
+  },
 } satisfies Record<LegalLocale, Record<LegalPageType, LegalPageContent>>;
+
+/**
+ * Application-owned static page content.
+ */
+export const STATIC_CONTENT = {
+  en: {
+    contact: contactContent.en,
+  },
+  'zh-cn': {
+    contact: contactContent['zh-cn'],
+  },
+  'zh-hk': {
+    contact: contactContent['zh-hk'],
+  },
+};
 
 /**
  * Page types with a scaffold in at least one locale. Kept for consumers that
@@ -104,6 +119,21 @@ function resolveLegalLocale(locale: string): LegalLocale {
 /** Resolve legal page content for the current chrome locale (en fallback). */
 export function resolveLegalContent(type: LegalPageType): LegalPageContent {
   return LEGAL_CONTENT[resolveLegalLocale(getLocale())][type];
+}
+
+const STATIC_LOCALES = [
+  'en',
+  'zh-cn',
+  'zh-hk',
+] as const;
+
+function resolveStaticLocale(locale: string) {
+  return STATIC_LOCALES.find((candidate) => candidate === locale) ?? 'en';
+}
+
+/** Resolve static page content for the current chrome locale. */
+export function resolveContactContent() {
+  return STATIC_CONTENT[resolveStaticLocale(getLocale())].contact;
 }
 
 /**
