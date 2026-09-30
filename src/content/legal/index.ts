@@ -1,6 +1,6 @@
 import { getLocale } from '../../paraglide/runtime';
-import { contactContent } from './contact';
 import { aboutContent } from './about';
+import { contactContent } from './contact';
 import { cookiePolicyContent } from './cookie-policy';
 import { impressumContent } from './impressum';
 import { privacyPolicyContent } from './privacy-policy';
@@ -132,8 +132,8 @@ function resolveStaticLocale(locale: string) {
 }
 
 /** Resolve static page content for the current chrome locale. */
-export function resolveContactContent() {
-  return STATIC_CONTENT[resolveStaticLocale(getLocale())].contact;
+export function resolveStaticContent(type: 'contact') {
+  return STATIC_CONTENT[resolveStaticLocale(getLocale())][type];
 }
 
 /**
