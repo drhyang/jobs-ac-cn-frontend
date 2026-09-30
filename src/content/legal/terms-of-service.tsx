@@ -121,7 +121,7 @@ export const termsOfServiceContent = {
       );
     },
   },
-  pl: {
+  'zh-cn': {
     placeholder: true,
     title: 'Regulamin',
     description:
@@ -149,7 +149,7 @@ export const termsOfServiceContent = {
       );
     },
   },
-  nl: {
+  'zh-hk': {
     placeholder: true,
     title: 'Gebruiksvoorwaarden',
     description:
