@@ -286,8 +286,6 @@ export default function Footer({
   const resourceLinks: FooterLink[] = [
     { href: '/jobs/locations', label: copy.footer.locationsLabel },
     { href: '/salaries', label: copy.footer.salariesLabel },
-    // sitemap.xml is a server route, not a router page → plain anchor
-    { href: '/sitemap.xml', label: copy.footer.sitemapLabel, external: true },
   ];
 
   // ── About ──
