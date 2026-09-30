@@ -312,9 +312,16 @@ export const getJobsCategoryPage = createServerFn({ method: 'GET' })
       }
       if (!listResult.ok) throw listResult.error;
       const list = listResult.value;
+
+      const categoryName =
+        m[`taxonomy.${category.canonicalSlug}` as keyof typeof m]?.() ??
+        category.displayName;
+
       const heading = m.categoryPage_jobsHeading({
-        category: category.displayName,
+        category: categoryName,
       });
+
+      
       const head = listingHead({
         title: listingPageTitle({
           heading: heading,
