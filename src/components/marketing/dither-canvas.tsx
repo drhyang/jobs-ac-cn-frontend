@@ -82,9 +82,6 @@ export function DitherCanvas({ className }: { className?: string }) {
     let fontStack = resolveSerifStack();
 
     // ---- Word state ---------------------------------------------------------
-    // Position: authored x/y ± 8% jitter, clamped so words stay on-canvas.
-    // Velocity: authored vx/vy scaled 60%–140% so drift never repeats.
-    // Opacity: 0.07–0.12 (roughly 2× the previous 0.035–0.06 range).
     const words: LiveWord[] = WORDS.map((w) => ({
       text: w.text,
       size: w.size,
@@ -105,10 +102,56 @@ export function DitherCanvas({ className }: { className?: string }) {
     let lastTime = 0;
     let running = false;
     let inView = true;
+    let warmedUp = false;
 
     const projectWord = (word: LiveWord) => {
       word.px = word.x * width;
       word.py = word.y * height;
+    };
+
+    /**
+     * Advance every word by `frames` steps, honouring wrapping.
+     * Used both for the initial warmup and (via renderFrame) per animation tick.
+     */
+    const advance = (word: LiveWord, frames: number) => {
+      word.px += word.vx * width * frames;
+      word.py += word.vy * height * frames;
+
+      word.x = word.px / width;
+      word.y = word.py / height;
+
+      const padX = word.size * 8;
+      const padY = word.size;
+
+      if (word.px < -padX) {
+        word.px = width + padX;
+        word.x = word.px / width;
+      } else if (word.px > width + padX) {
+        word.px = -padX;
+        word.x = word.px / width;
+      }
+
+      if (word.py < -padY) {
+        word.py = height + padY;
+        word.y = word.py / height;
+      } else if (word.py > height + padY) {
+        word.py = -padY;
+        word.y = word.py / height;
+      }
+    };
+
+    /** Pre-advance the sim by a random number of frames, once, after first sizing. */
+    const warmup = () => {
+      if (warmedUp) return;
+      warmedUp = true;
+
+      // Enough frames to move each word visibly, but not so many that slow
+      // words have time to loop all the way around the canvas.
+      const steps = 200 + Math.floor(Math.random() * 3000);
+
+      for (let i = 0; i < steps; i++) {
+        for (const word of words) advance(word, 1);
+      }
     };
 
     const resize = () => {
@@ -120,7 +163,6 @@ export function DitherCanvas({ className }: { className?: string }) {
       const nextBackingW = Math.round(nextWidth * nextDpr);
       const nextBackingH = Math.round(nextHeight * nextDpr);
 
-      // Guard: skip if nothing changed — avoids ResizeObserver feedback loops.
       if (
         canvas.width === nextBackingW &&
         canvas.height === nextBackingH &&
@@ -141,8 +183,10 @@ export function DitherCanvas({ className }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.textBaseline = 'middle';
 
-      // Re-project from normalised (x, y) — preserves current position on resize.
       for (const word of words) projectWord(word);
+
+      // Warm up only after the first real sizing pass.
+      warmup();
 
       colour = resolveForegroundColour();
       fontStack = resolveSerifStack();
@@ -157,31 +201,7 @@ export function DitherCanvas({ className }: { className?: string }) {
       ctx.textBaseline = 'middle';
 
       for (const word of words) {
-        word.px += word.vx * width * dtFrames;
-        word.py += word.vy * height * dtFrames;
-
-        // Keep normalised coords in sync so resize re-projects correctly.
-        word.x = word.px / width;
-        word.y = word.py / height;
-
-        const padX = word.size * 8;
-        const padY = word.size;
-
-        if (word.px < -padX) {
-          word.px = width + padX;
-          word.x = word.px / width;
-        } else if (word.px > width + padX) {
-          word.px = -padX;
-          word.x = word.px / width;
-        }
-
-        if (word.py < -padY) {
-          word.py = height + padY;
-          word.y = word.py / height;
-        } else if (word.py > height + padY) {
-          word.py = -padY;
-          word.y = word.py / height;
-        }
+        if (dtFrames > 0) advance(word, dtFrames);
 
         ctx.globalAlpha = word.opacity;
         ctx.font = `${word.size}px ${fontStack}`;
