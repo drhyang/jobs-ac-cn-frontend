@@ -53,14 +53,14 @@ export const LEGAL_CONTENT = {
     'cookie-policy': cookiePolicyContent.es,
     impressum: impressumContent.es,
   },
-  pl: {
+  zh-cn: {
     about: aboutContent.pl,
     'privacy-policy': privacyPolicyContent.pl,
     'terms-of-service': termsOfServiceContent.pl,
     'cookie-policy': cookiePolicyContent.pl,
     impressum: impressumContent.pl,
   },
-  nl: {
+  zh-hk: {
     about: aboutContent.nl,
     'privacy-policy': privacyPolicyContent.nl,
     'terms-of-service': termsOfServiceContent.nl,
