@@ -4,7 +4,7 @@ import type { LegalLocale, LegalPageContent } from './types';
 
 /** Titles match `breadcrumbs_about` per locale so h1 / title / crumb agree. */
 export const aboutContent = {
-    en: {
+  en: {
     placeholder: false,
     title: 'About Jobs.ac.cn',
     description:
@@ -101,7 +101,8 @@ export const aboutContent = {
       );
     },
   },
-    zh-cn: {
+
+  'zh-cn': {
     placeholder: false,
     title: '关于 Jobs.ac.cn',
     description:
@@ -132,14 +133,10 @@ export const aboutContent = {
           </p>
 
           <h3>名义雇主服务</h3>
-          <p>
-            通过本地薪酬及合规支持，帮助机构聘用国际人才。
-          </p>
+          <p>通过本地薪酬及合规支持，帮助机构聘用国际人才。</p>
 
           <h3>高管及专业人才搜寻</h3>
-          <p>
-            为学术及专业职位寻找并接洽合适的候选人。
-          </p>
+          <p>为学术及专业职位寻找并接洽合适的候选人。</p>
 
           <h2>我们的价值观</h2>
           <p>
@@ -147,9 +144,7 @@ export const aboutContent = {
           </p>
 
           <h3>专业</h3>
-          <p>
-            为机构和人才提供可靠、专业的服务体验。
-          </p>
+          <p>为机构和人才提供可靠、专业的服务体验。</p>
 
           <h3>诚信</h3>
           <p>
@@ -157,14 +152,10 @@ export const aboutContent = {
           </p>
 
           <h3>全球视野</h3>
-          <p>
-            连接不同国家和地区、文化背景及学术社群的机构与人才。
-          </p>
+          <p>连接不同国家和地区、文化背景及学术社群的机构与人才。</p>
 
           <h3>开放可及</h3>
-          <p>
-            让学术及专业机会更容易被发现和获取。
-          </p>
+          <p>让学术及专业机会更容易被发现和获取。</p>
 
           <h2>连接全球人才</h2>
           <p>
@@ -181,7 +172,7 @@ export const aboutContent = {
     },
   },
 
-  zh-hk: {
+  'zh-hk': {
     placeholder: false,
     title: '關於 Jobs.ac.cn',
     description:
@@ -212,14 +203,10 @@ export const aboutContent = {
           </p>
 
           <h3>名義僱主服務</h3>
-          <p>
-            通過本地薪酬及合規支援，幫助機構聘用國際人才。
-          </p>
+          <p>通過本地薪酬及合規支援，幫助機構聘用國際人才。</p>
 
           <h3>高管及專業人才搜尋</h3>
-          <p>
-            為學術及專業職位尋找並接洽合適的候選人。
-          </p>
+          <p>為學術及專業職位尋找並接洽合適的候選人。</p>
 
           <h2>我們的價值觀</h2>
           <p>
@@ -227,9 +214,7 @@ export const aboutContent = {
           </p>
 
           <h3>專業</h3>
-          <p>
-            為機構和人才提供可靠、專業的服務體驗。
-          </p>
+          <p>為機構和人才提供可靠、專業的服務體驗。</p>
 
           <h3>誠信</h3>
           <p>
@@ -237,14 +222,10 @@ export const aboutContent = {
           </p>
 
           <h3>全球視野</h3>
-          <p>
-            連接不同國家和地區、文化背景及學術社群的機構與人才。
-          </p>
+          <p>連接不同國家和地區、文化背景及學術社群的機構與人才。</p>
 
           <h3>開放可及</h3>
-          <p>
-            讓學術及專業機會更容易被發現和獲取。
-          </p>
+          <p>讓學術及專業機會更容易被發現和獲取。</p>
 
           <h2>連接全球人才</h2>
           <p>
@@ -260,6 +241,7 @@ export const aboutContent = {
       );
     },
   },
+
   de: {
     placeholder: true,
     title: 'Über uns',
@@ -288,6 +270,7 @@ export const aboutContent = {
       );
     },
   },
+
   fr: {
     placeholder: true,
     title: 'À propos',
@@ -316,6 +299,7 @@ export const aboutContent = {
       );
     },
   },
+
   es: {
     placeholder: true,
     title: 'Acerca de',
@@ -344,6 +328,7 @@ export const aboutContent = {
       );
     },
   },
+
   pl: {
     placeholder: true,
     title: 'O nas',
@@ -369,6 +354,7 @@ export const aboutContent = {
       );
     },
   },
+
   nl: {
     placeholder: true,
     title: 'Over ons',
@@ -397,4 +383,4 @@ export const aboutContent = {
       );
     },
   },
-} satisfies Record<LegalLocale, LegalPageContent>;
+} satisfies Record<LegalLocale | 'zh-cn' | 'zh-hk', LegalPageContent>;
