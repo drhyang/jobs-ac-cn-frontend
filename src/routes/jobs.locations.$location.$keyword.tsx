@@ -36,10 +36,15 @@ function LocationCategoryPage() {
   const { place, category, list, relatedSearches } = Route.useLoaderData();
   const { location } = Route.useParams();
   const search = Route.useSearch();
+
+  const categoryName =
+    m[`taxonomy.${category.canonicalSlug}` as keyof typeof m]?.() ??
+    category.displayName;
+
   return (
     <ProgrammaticJobsView
       heading={m.locationCategoryPage_jobsHeading({
-        category: category.displayName,
+        category: categoryName,
         place: place.displayName,
       })}
       count={list.count}
