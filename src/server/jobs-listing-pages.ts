@@ -602,7 +602,9 @@ export const getJobsLocationCategoryPage = createServerFn({ method: 'GET' })
       const filters = listFilters(data);
       const [place, category, listResult, seo, placeTree] = await Promise.all([
         resolveOrNull(
-          board.taxonomy.places.resolve(data.locationSlug, { headers }),
+          board.taxonomy.places.resolve(data.locationSlug, {
+            headers: getTaxonomyHeaders(headers),
+          }),
         ),
         resolveOrNull(
           board.taxonomy.categories.resolve(data.categorySlug, { headers }),
