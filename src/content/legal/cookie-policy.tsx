@@ -123,7 +123,7 @@ export const cookiePolicyContent = {
       );
     },
   },
-  zh-cn: {
+  'zh-cn': {
     placeholder: true,
     title: 'Polityka cookies',
     description:
@@ -152,7 +152,7 @@ export const cookiePolicyContent = {
       );
     },
   },
-  zh-hk: {
+  'zh-hk': {
     placeholder: true,
     title: 'Cookiebeleid',
     description:
