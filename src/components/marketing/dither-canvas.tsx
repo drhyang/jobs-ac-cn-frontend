@@ -221,7 +221,7 @@ export function DitherCanvas({
             className="block font-serif"
             style={
               {
-                color,
+                color: colour,
                 opacity: word.opacity,
                 fontSize: `${word.size}px`,
                 '--rotate': `${word.rotate}deg`,
