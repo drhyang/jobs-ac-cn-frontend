@@ -29,6 +29,12 @@ type LiveWord = {
   opacity: number;
 };
 
+/** Symmetric jitter helper: returns a value in [-amount, +amount]. */
+const jitter = (amount: number) => (Math.random() * 2 - 1) * amount;
+
+const clamp = (v: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, v));
+
 /** Read the resolved `--foreground` colour from the document. */
 function resolveForegroundColour(): string {
   if (typeof window === 'undefined') return 'rgb(0, 0, 0)';
@@ -76,16 +82,19 @@ export function DitherCanvas({ className }: { className?: string }) {
     let fontStack = resolveSerifStack();
 
     // ---- Word state ---------------------------------------------------------
+    // Position: authored x/y ± 8% jitter, clamped so words stay on-canvas.
+    // Velocity: authored vx/vy scaled 60%–140% so drift never repeats.
+    // Opacity: 0.07–0.12 (roughly 2× the previous 0.035–0.06 range).
     const words: LiveWord[] = WORDS.map((w) => ({
       text: w.text,
       size: w.size,
-      x: w.x,
-      y: w.y,
-      vx: w.vx,
-      vy: w.vy,
+      x: clamp(w.x + jitter(0.08), 0.05, 0.95),
+      y: clamp(w.y + jitter(0.08), 0.05, 0.95),
+      vx: w.vx * (0.6 + Math.random() * 0.8),
+      vy: w.vy * (0.6 + Math.random() * 0.8),
       px: 0,
       py: 0,
-      opacity: 0.035 + Math.random() * 0.025,
+      opacity: 0.07 + Math.random() * 0.05,
     }));
 
     // ---- Viewport state -----------------------------------------------------
@@ -111,7 +120,7 @@ export function DitherCanvas({ className }: { className?: string }) {
       const nextBackingW = Math.round(nextWidth * nextDpr);
       const nextBackingH = Math.round(nextHeight * nextDpr);
 
-      // Guard: if nothing changed, skip — avoids ResizeObserver feedback loops
+      // Guard: skip if nothing changed — avoids ResizeObserver feedback loops.
       if (
         canvas.width === nextBackingW &&
         canvas.height === nextBackingH &&
@@ -132,11 +141,9 @@ export function DitherCanvas({ className }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.textBaseline = 'middle';
 
-      // Re-project positions from normalised (x, y) so resize doesn't snap
-      // words back to a stale pixel position.
+      // Re-project from normalised (x, y) — preserves current position on resize.
       for (const word of words) projectWord(word);
 
-      // Re-resolve theme colour in case a theme change also triggered layout
       colour = resolveForegroundColour();
       fontStack = resolveSerifStack();
 
@@ -150,15 +157,13 @@ export function DitherCanvas({ className }: { className?: string }) {
       ctx.textBaseline = 'middle';
 
       for (const word of words) {
-        // Advance position — velocities are per-frame @60fps, so scale by dt.
         word.px += word.vx * width * dtFrames;
         word.py += word.vy * height * dtFrames;
 
-        // Normalise back into the unit square so the source of truth is stable.
+        // Keep normalised coords in sync so resize re-projects correctly.
         word.x = word.px / width;
         word.y = word.py / height;
 
-        // Gentle wrap with padding for the longest words.
         const padX = word.size * 8;
         const padY = word.size;
 
@@ -186,9 +191,7 @@ export function DitherCanvas({ className }: { className?: string }) {
       ctx.globalAlpha = 1;
     };
 
-    const renderStatic = () => {
-      renderFrame(0);
-    };
+    const renderStatic = () => renderFrame(0);
 
     const loop = (now: number) => {
       if (!running) return;
@@ -196,7 +199,6 @@ export function DitherCanvas({ className }: { className?: string }) {
       const deltaMs = lastTime ? now - lastTime : 16.67;
       lastTime = now;
 
-      // Clamp to avoid huge jumps when tab was backgrounded.
       const dtFrames = Math.min(deltaMs, 50) / 16.67;
 
       renderFrame(dtFrames);
@@ -249,7 +251,6 @@ export function DitherCanvas({ className }: { className?: string }) {
     motionQuery.addEventListener('change', onMotionChange);
     colourQuery.addEventListener('change', onColourChange);
 
-    // Initial paint / start
     resize();
     start();
 
