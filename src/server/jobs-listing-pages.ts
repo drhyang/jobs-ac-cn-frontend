@@ -717,10 +717,14 @@ export const getJobsLocationSkillPage = createServerFn({ method: 'GET' })
       // fetched a listing it discards, which is the rare path.
       const [place, skill, listResult, seo, placeTree] = await Promise.all([
         resolveOrNull(
-          board.taxonomy.places.resolve(data.locationSlug, { headers }),
+          board.taxonomy.places.resolve(data.locationSlug, {
+            headers: getTaxonomyHeaders(headers),
+          }),
         ),
         resolveOrNull(
-          board.taxonomy.skills.resolve(data.skillSlug, { headers }),
+          board.taxonomy.skills.resolve(data.skillSlug, {
+            headers: getTaxonomyHeaders(headers),
+          }),
         ),
         settled(
           board.jobs.list(
@@ -735,7 +739,11 @@ export const getJobsLocationSkillPage = createServerFn({ method: 'GET' })
         seoBase(),
         // Breadcrumb enrichment only: the place directory carries the
         // ancestor chain; on failure the trail degrades to the place itself.
-        board.taxonomy.places.list(undefined, { headers }).catch(() => null),
+        board.taxonomy.places
+          .list(undefined, {
+          headers: getTaxonomyHeaders(headers),
+        })
+          .catch(() => null),
       ]);
       if (!place || !skill) return { kind: 'not_found' as const };
       if (place.redirectTo || skill.redirectTo) {
