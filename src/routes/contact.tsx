@@ -11,7 +11,7 @@ export const Route = createFileRoute('/contact')({
 });
 
 function ContactPage() {
-  const content = resolveContactContent();
+  const content = resolveStaticContent('contact');
 
   return (
     <PageLayout>
