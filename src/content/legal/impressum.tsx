@@ -130,7 +130,7 @@ export const impressumContent = {
       );
     },
   },
-  pl: {
+  'zh-cn': {
     placeholder: true,
     title: 'Nota prawna',
     description:
@@ -159,7 +159,7 @@ export const impressumContent = {
       );
     },
   },
-  nl: {
+  'zh-hk': {
     placeholder: true,
     title: 'Juridische informatie',
     description:
