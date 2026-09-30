@@ -1,260 +1,275 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 import { cn } from '@/lib/utils';
 
 const WORDS = [
-  'Research',
-  'University',
-  'Scholar',
-  'Professor',
-  'Science',
-  'Faculty',
-  'Innovation',
-  'Talent',
-  'Knowledge',
-  'Laboratory',
-  'Education',
-  'PhD',
-];
+  { text: 'Research',   size: 24, x: 0.08, y: 0.18, vx:  0.00005, vy:  0.00001 },
+  { text: 'University', size: 34, x: 0.62, y: 0.12, vx: -0.00003, vy:  0.00004 },
+  { text: 'Scholar',    size: 28, x: 0.48, y: 0.68, vx:  0.00004, vy: -0.00003 },
+  { text: 'Professor',  size: 24, x: 0.78, y: 0.78, vx: -0.00004, vy: -0.00002 },
+  { text: 'Science',    size: 22, x: 0.84, y: 0.35, vx: -0.00003, vy:  0.00003 },
+  { text: 'Faculty',    size: 20, x: 0.05, y: 0.55, vx:  0.00004, vy: -0.00002 },
+  { text: 'Innovation', size: 22, x: 0.68, y: 0.28, vx: -0.00002, vy:  0.00004 },
+  { text: 'Talent',     size: 26, x: 0.90, y: 0.18, vx: -0.00005, vy:  0.00002 },
+  { text: 'Knowledge',  size: 20, x: 0.35, y: 0.82, vx:  0.00003, vy: -0.00003 },
+  { text: 'PhD',        size: 26, x: 0.55, y: 0.88, vx: -0.00003, vy: -0.00004 },
+] as const;
 
-type Word = {
+type LiveWord = {
   text: string;
+  size: number;
   x: number;
   y: number;
-  size: number;
-  delay: number;
-  duration: number;
-  rotate: number;
+  vx: number;
+  vy: number;
+  px: number;
+  py: number;
   opacity: number;
 };
 
-export function DitherCanvas({
-  className,
-}: {
-  className?: string;
-}) {
-  const [colour, setColour] = useState('rgb(40, 70, 110)');
+/** Read the resolved `--foreground` colour from the document. */
+function resolveForegroundColour(): string {
+  if (typeof window === 'undefined') return 'rgb(0, 0, 0)';
 
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const probe = document.createElement('span');
+  probe.style.color = 'var(--foreground, currentColor)';
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
 
-  const words = useMemo<Word[]>(
-    () => [
-      {
-        text: 'Research',
-        x: 8,
-        y: 12,
-        size: 24,
-        delay: -5,
-        duration: 42,
-        rotate: -4,
-        opacity: 0.05,
-      },
-      {
-        text: 'University',
-        x: 58,
-        y: 8,
-        size: 38,
-        delay: -12,
-        duration: 55,
-        rotate: 3,
-        opacity: 0.045,
-      },
-      {
-        text: 'Scholar',
-        x: 48,
-        y: 62,
-        size: 30,
-        delay: -18,
-        duration: 48,
-        rotate: -3,
-        opacity: 0.05,
-      },
-      {
-        text: 'Professor',
-        x: 72,
-        y: 82,
-        size: 28,
-        delay: -8,
-        duration: 50,
-        rotate: 4,
-        opacity: 0.045,
-      },
-      {
-        text: 'Science',
-        x: 82,
-        y: 35,
-        size: 26,
-        delay: -20,
-        duration: 44,
-        rotate: -5,
-        opacity: 0.05,
-      },
-      {
-        text: 'Faculty',
-        x: 2,
-        y: 45,
-        size: 20,
-        delay: -15,
-        duration: 38,
-        rotate: 5,
-        opacity: 0.04,
-      },
-      {
-        text: 'Innovation',
-        x: 62,
-        y: 28,
-        size: 22,
-        delay: -25,
-        duration: 46,
-        rotate: -2,
-        opacity: 0.045,
-      },
-      {
-        text: 'Talent',
-        x: 88,
-        y: 15,
-        size: 24,
-        delay: -10,
-        duration: 52,
-        rotate: 3,
-        opacity: 0.05,
-      },
-      {
-        text: 'Knowledge',
-        x: 38,
-        y: 85,
-        size: 22,
-        delay: -22,
-        duration: 45,
-        rotate: -4,
-        opacity: 0.04,
-      },
-      {
-        text: 'Laboratory',
-        x: 4,
-        y: 78,
-        size: 18,
-        delay: -30,
-        duration: 56,
-        rotate: 3,
-        opacity: 0.035,
-      },
-      {
-        text: 'Education',
-        x: 78,
-        y: 60,
-        size: 20,
-        delay: -14,
-        duration: 43,
-        rotate: -3,
-        opacity: 0.04,
-      },
-      {
-        text: 'PhD',
-        x: 52,
-        y: 88,
-        size: 26,
-        delay: -35,
-        duration: 60,
-        rotate: 4,
-        opacity: 0.045,
-      },
-    ],
-    [],
-  );
+  const colour = getComputedStyle(probe).color;
+  probe.remove();
+
+  return colour || 'rgb(0, 0, 0)';
+}
+
+/** Read the resolved serif font stack so canvas text matches the design tokens. */
+function resolveSerifStack(): string {
+  if (typeof window === 'undefined') return 'serif';
+
+  const probe = document.createElement('span');
+  probe.style.fontFamily = 'var(--font-serif, ui-serif, Georgia, serif)';
+  probe.style.display = 'none';
+  document.body.appendChild(probe);
+
+  const family = getComputedStyle(probe).fontFamily;
+  probe.remove();
+
+  return family || 'serif';
+}
+
+export function DitherCanvas({ className }: { className?: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    // Resolve theme foreground colour
-    const span = document.createElement('span');
+    const canvas = canvasRef.current;
+    if (!canvas) return;
 
-    span.style.color = 'var(--foreground)';
-    span.style.display = 'none';
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    document.body.appendChild(span);
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const colourQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    const resolved = getComputedStyle(span).color;
+    let colour = resolveForegroundColour();
+    let fontStack = resolveSerifStack();
 
-    span.remove();
+    // ---- Word state ---------------------------------------------------------
+    const words: LiveWord[] = WORDS.map((w) => ({
+      text: w.text,
+      size: w.size,
+      x: w.x,
+      y: w.y,
+      vx: w.vx,
+      vy: w.vy,
+      px: 0,
+      py: 0,
+      opacity: 0.035 + Math.random() * 0.025,
+    }));
 
-    if (resolved) {
-      setColour(resolved);
-    }
+    // ---- Viewport state -----------------------------------------------------
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let frame = 0;
+    let lastTime = 0;
+    let running = false;
+    let inView = true;
 
-    // Reduced motion support
-    const media = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    );
-
-    setReducedMotion(media.matches);
-
-    const listener = () => {
-      setReducedMotion(media.matches);
+    const projectWord = (word: LiveWord) => {
+      word.px = word.x * width;
+      word.py = word.y * height;
     };
 
-    media.addEventListener('change', listener);
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const nextDpr = window.devicePixelRatio || 1;
+
+      const nextWidth = Math.max(1, Math.round(rect.width));
+      const nextHeight = Math.max(1, Math.round(rect.height));
+      const nextBackingW = Math.round(nextWidth * nextDpr);
+      const nextBackingH = Math.round(nextHeight * nextDpr);
+
+      // Guard: if nothing changed, skip — avoids ResizeObserver feedback loops
+      if (
+        canvas.width === nextBackingW &&
+        canvas.height === nextBackingH &&
+        width === nextWidth &&
+        height === nextHeight &&
+        dpr === nextDpr
+      ) {
+        return;
+      }
+
+      width = nextWidth;
+      height = nextHeight;
+      dpr = nextDpr;
+
+      canvas.width = nextBackingW;
+      canvas.height = nextBackingH;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.textBaseline = 'middle';
+
+      // Re-project positions from normalised (x, y) so resize doesn't snap
+      // words back to a stale pixel position.
+      for (const word of words) projectWord(word);
+
+      // Re-resolve theme colour in case a theme change also triggered layout
+      colour = resolveForegroundColour();
+      fontStack = resolveSerifStack();
+
+      if (!running) renderStatic();
+    };
+
+    // ---- Rendering ----------------------------------------------------------
+    const renderFrame = (dtFrames: number) => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = colour;
+      ctx.textBaseline = 'middle';
+
+      for (const word of words) {
+        // Advance position — velocities are per-frame @60fps, so scale by dt.
+        word.px += word.vx * width * dtFrames;
+        word.py += word.vy * height * dtFrames;
+
+        // Normalise back into the unit square so the source of truth is stable.
+        word.x = word.px / width;
+        word.y = word.py / height;
+
+        // Gentle wrap with padding for the longest words.
+        const padX = word.size * 8;
+        const padY = word.size;
+
+        if (word.px < -padX) {
+          word.px = width + padX;
+          word.x = word.px / width;
+        } else if (word.px > width + padX) {
+          word.px = -padX;
+          word.x = word.px / width;
+        }
+
+        if (word.py < -padY) {
+          word.py = height + padY;
+          word.y = word.py / height;
+        } else if (word.py > height + padY) {
+          word.py = -padY;
+          word.y = word.py / height;
+        }
+
+        ctx.globalAlpha = word.opacity;
+        ctx.font = `${word.size}px ${fontStack}`;
+        ctx.fillText(word.text, word.px, word.py);
+      }
+
+      ctx.globalAlpha = 1;
+    };
+
+    const renderStatic = () => {
+      renderFrame(0);
+    };
+
+    const loop = (now: number) => {
+      if (!running) return;
+
+      const deltaMs = lastTime ? now - lastTime : 16.67;
+      lastTime = now;
+
+      // Clamp to avoid huge jumps when tab was backgrounded.
+      const dtFrames = Math.min(deltaMs, 50) / 16.67;
+
+      renderFrame(dtFrames);
+
+      frame = requestAnimationFrame(loop);
+    };
+
+    const start = () => {
+      if (running || motionQuery.matches || !inView) {
+        renderStatic();
+        return;
+      }
+      running = true;
+      lastTime = 0;
+      frame = requestAnimationFrame(loop);
+    };
+
+    const stop = () => {
+      if (!running) return;
+      running = false;
+      cancelAnimationFrame(frame);
+      frame = 0;
+    };
+
+    // ---- Observers ----------------------------------------------------------
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+
+    const intersectionObserver = new IntersectionObserver(
+      ([entry]) => {
+        inView = entry.isIntersecting;
+        if (inView) start();
+        else stop();
+      },
+      { rootMargin: '100px' },
+    );
+    intersectionObserver.observe(canvas);
+
+    const onMotionChange = () => {
+      stop();
+      start();
+    };
+
+    const onColourChange = () => {
+      colour = resolveForegroundColour();
+      fontStack = resolveSerifStack();
+      if (!running) renderStatic();
+    };
+
+    motionQuery.addEventListener('change', onMotionChange);
+    colourQuery.addEventListener('change', onColourChange);
+
+    // Initial paint / start
+    resize();
+    start();
 
     return () => {
-      media.removeEventListener('change', listener);
+      stop();
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      motionQuery.removeEventListener('change', onMotionChange);
+      colourQuery.removeEventListener('change', onColourChange);
     };
   }, []);
 
   return (
-    <div
+    <canvas
+      ref={canvasRef}
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0 overflow-hidden',
+        'pointer-events-none absolute inset-0 h-full w-full',
         className,
       )}
-    >
-      {words.map((word) => (
-        <span
-          key={word.text}
-          className="absolute select-none whitespace-nowrap"
-          style={{
-            left: `${word.x}%`,
-            top: `${word.y}%`,
-          }}
-        >
-          <span
-            className="block font-serif"
-            style={
-              {
-                color: colour,
-                opacity: word.opacity,
-                fontSize: `${word.size}px`,
-                '--rotate': `${word.rotate}deg`,
-                animation: reducedMotion
-                  ? undefined
-                  : `academicFloat ${word.duration}s ease-in-out infinite`,
-                animationDelay: `${word.delay}s`,
-              } as React.CSSProperties
-            }
-          >
-            {word.text}
-          </span>
-        </span>
-      ))}
-
-      <style jsx>{`
-        @keyframes academicFloat {
-          0% {
-            transform: translate3d(0, 0, 0)
-              rotate(var(--rotate));
-          }
-
-          50% {
-            transform: translate3d(18px, -12px, 0)
-              rotate(var(--rotate));
-          }
-
-          100% {
-            transform: translate3d(0, 0, 0)
-              rotate(var(--rotate));
-          }
-        }
-      `}</style>
-    </div>
+    />
   );
 }
