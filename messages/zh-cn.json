@@ -1279,7 +1279,7 @@
   "jobDetail_customFieldNoLabel": "No",
   "jobDetail_customFieldYesLabel": "Yes",
   "jobDetail_educationLabel": "学位要求",
-  "jobDetail_experienceLabel": "Experience",
+  "jobDetail_experienceLabel": "工作经验",
   "jobDetail_experienceYears": "{years}年+",
   "jobDetail_locationNotSpecifiedLabel": "Location not specified",
   "jobDetail_locationsLabel": "工作地点",
