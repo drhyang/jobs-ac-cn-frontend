@@ -123,7 +123,7 @@ export const privacyPolicyContent = {
     },
   },
   'zh-cn': {
-    placeholder: true,
+    placeholder: false,
     title: 'Polityka prywatności',
     description:
       'Przykładowa polityka prywatności. Zastąp ten opis i treść przed uruchomieniem.',
@@ -152,7 +152,7 @@ export const privacyPolicyContent = {
     },
   },
   'zh-hk': {
-    placeholder: true,
+    placeholder: false,
     title: 'Privacybeleid',
     description:
       'Tijdelijk privacybeleid. Vervang deze beschrijving en inhoud vóór de lancering.',
