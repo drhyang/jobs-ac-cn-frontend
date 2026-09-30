@@ -124,7 +124,7 @@ export const cookiePolicyContent = {
     },
   },
   'zh-cn': {
-    placeholder: true,
+    placeholder: false,
     title: 'Polityka cookies',
     description:
       'Przykładowa polityka cookies. Zastąp ten opis i treść przed uruchomieniem.',
@@ -153,7 +153,7 @@ export const cookiePolicyContent = {
     },
   },
   'zh-hk': {
-    placeholder: true,
+    placeholder: false,
     title: 'Cookiebeleid',
     description:
       'Tijdelijk cookiebeleid. Vervang deze beschrijving en inhoud vóór de lancering.',
