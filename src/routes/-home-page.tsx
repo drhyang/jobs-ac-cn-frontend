@@ -66,7 +66,9 @@ export function HomePage() {
     .slice(0, 20)
     .map((related) => ({
       slug: related.slug,
-      name: related.term,
+      name:
+        m[`taxonomy.${related.slug}` as keyof typeof m]?.() ??
+        related.term,
       countLabel:
         related.count > 0
           ? entityCount(related.count, getLocale(), m.count_jobs, {
