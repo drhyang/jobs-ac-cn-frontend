@@ -377,7 +377,9 @@ export const getJobsSkillPage = createServerFn({ method: 'GET' })
       const filters = listFilters(data);
       const [skill, listResult, seo] = await Promise.all([
         resolveOrNull(
-          board.taxonomy.skills.resolve(data.skillSlug, { headers }),
+          board.taxonomy.skills.resolve(data.skillSlug, {
+            headers: getTaxonomyHeaders(headers),
+          }),
         ),
         settled(
           board.jobs.list({ ...filters, skill: data.skillSlug }, { headers }),
