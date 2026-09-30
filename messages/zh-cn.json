@@ -1426,7 +1426,7 @@
   "languagesSection_saveLabel": "Save",
   "languagesSection_savingLabel": "Saving…",
   "listing_metaDescription": "Browse {heading} on {boardName}.",
-  "listing_metaDescriptionWithCount": "Browse {count} {heading} on {boardName}.",
+  "listing_metaDescriptionWithCount": "查看 {boardName} 上的 {count} 个{heading}。",
   "locationCategoryPage_jobsHeading": "{category} jobs in {place}",
   "locationCombobox_clearAriaLabel": "clear location",
   "locationCombobox_locationAriaLabel": "location",
