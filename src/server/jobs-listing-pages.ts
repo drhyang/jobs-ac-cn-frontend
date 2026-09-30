@@ -657,7 +657,7 @@ export const getJobsLocationCategoryPage = createServerFn({ method: 'GET' })
           ancestorPath: (slug) =>
             jobsLocationCategoryPath(slug, category.canonicalSlug),
         }),
-        { name: category.displayName },
+        { name: categoryName },
       ];
       const head = listingHead({
         title: listingPageTitle({
