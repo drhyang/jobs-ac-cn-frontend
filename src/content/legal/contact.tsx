@@ -1,8 +1,12 @@
 export type ContactFormContent = {
   name: string;
+  namePlaceholder: string;
   email: string;
+  emailPlaceholder: string;
   subject: string;
+  subjectPlaceholder: string;
   message: string;
+  messagePlaceholder: string;
   submit: string;
   sending: string;
   success: string;
@@ -37,13 +41,17 @@ export const contactContent = {
       'Please complete the form below and we’ll get back to you by email.',
     form: {
       name: 'Name',
-      email: 'Email',
+      namePlaceholder: 'Your name',
+      email: 'Email address',
+      emailPlaceholder: 'Your email address',
       subject: 'Subject',
+      subjectPlaceholder: 'What can we help you with?',
       message: 'Message',
+      messagePlaceholder: 'Write your message here...',
       submit: 'Send message',
       sending: 'Sending…',
-      success: 'Your message has been sent. Thank you.',
-      error: 'Something went wrong. Please try again.',
+      success: 'Thank you. Your message has been sent successfully.',
+      error: 'Sorry, your message could not be sent. Please try again.',
     },
   },
 
@@ -62,13 +70,17 @@ export const contactContent = {
       '请填写下面的表单，我们会通过电子邮件回复您。',
     form: {
       name: '姓名',
-      email: '电子邮件',
+      namePlaceholder: '您的姓名',
+      email: '电子邮件地址',
+      emailPlaceholder: '您的电子邮件地址',
       subject: '主题',
+      subjectPlaceholder: '我们可以为您提供什么帮助？',
       message: '留言',
+      messagePlaceholder: '请在此输入您的留言……',
       submit: '发送留言',
-      sending: '发送中…',
-      success: '您的留言已发送。谢谢。',
-      error: '发送失败，请稍后再试。',
+      sending: '发送中……',
+      success: '感谢您，您的留言已成功发送。',
+      error: '抱歉，您的留言未能发送。请重试。',
     },
   },
 
@@ -87,13 +99,17 @@ export const contactContent = {
       '請填寫下面的表單，我們會透過電子郵件回覆您。',
     form: {
       name: '姓名',
-      email: '電子郵件',
+      namePlaceholder: '您的姓名',
+      email: '電郵地址',
+      emailPlaceholder: '您的電郵地址',
       subject: '主題',
+      subjectPlaceholder: '我們可以為您提供甚麼協助？',
       message: '留言',
+      messagePlaceholder: '請在此輸入您的留言……',
       submit: '發送留言',
-      sending: '發送中…',
-      success: '您的留言已發送。謝謝。',
-      error: '發送失敗，請稍後再試。',
+      sending: '發送中……',
+      success: '多謝您，您的留言已成功發送。',
+      error: '抱歉，您的留言未能發送。請重試。',
     },
   },
 } satisfies Record<string, ContactContent>;
