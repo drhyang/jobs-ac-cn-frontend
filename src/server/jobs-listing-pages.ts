@@ -78,6 +78,20 @@ function asJsonObjects<T>(value: T): JsonObject[] {
   return JSON.parse(JSON.stringify(value)) as JsonObject[];
 }
 
+function getTaxonomyHeaders(headers: Record<string, string>) {
+  const locale = getLocale();
+
+  return {
+    ...headers,
+    'Accept-Language':
+      locale === 'zh-cn'
+        ? 'zh-CN'
+        : locale === 'zh-hk'
+          ? 'zh-HK'
+          : 'en',
+  };
+}
+
 /** Same 404→null contract as `resolveOrNull` in queries.ts (kept private there). */
 async function resolveOrNull(
   promise: Promise<TaxonomyResolution>,
