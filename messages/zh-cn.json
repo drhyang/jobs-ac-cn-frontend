@@ -535,8 +535,8 @@
       }
     }
   ],
-  "companyDetail_salariesSummaryHeading": "Salaries",
-  "companyDetail_similarCompaniesHeading": "Similar companies",
+  "companyDetail_salariesSummaryHeading": "薪资",
+  "companyDetail_similarCompaniesHeading": "相似公司",
   "companyDetail_viewAllJobsCount": [
     {
       "declarations": [
@@ -551,9 +551,9 @@
       }
     }
   ],
-  "companyDetail_viewOpenJobsLabel": "View open jobs",
+  "companyDetail_viewOpenJobsLabel": "查看招聘职位",
   "companyDetail_viewSalariesLink": "View salaries",
-  "companyDetail_websiteLabel": "Website",
+  "companyDetail_websiteLabel": "网站",
   "companyJobDetail_defaultAlertDescription": "符合条件的新职位将直接发送到您的邮箱。",
   "companyJobDetail_defaultAlertTitle": "获取类似职位提醒",
   "companyJobDetail_notFoundText": "This job is no longer available.",
@@ -641,9 +641,9 @@
   "companySearch_viewCompanyLabel": "View company",
   "companySearch_viewJobsLabel": "View jobs",
   "companySearch_visitWebsiteLabel": "Visit website",
-  "companyTabs_jobs": "Jobs",
+  "companyTabs_jobs": "职位",
   "companyTabs_navLabel": "Company sections",
-  "companyTabs_overview": "Overview",
+  "companyTabs_overview": "简介",
   "companyTabs_salaries": "Salaries",
   "composer_hintText": "⌘ / Ctrl + Enter to send",
   "composer_placeholderText": "Send a message",
@@ -654,7 +654,7 @@
   "cookieConsent_preferencesLabel": "Cookie preferences",
   "cookieConsent_regionAriaLabel": "cookie consent",
   "cookieConsent_title": "We use cookies",
-  "copyLink_ariaLabel": "copy link",
+  "copyLink_ariaLabel": "复制链接",
   "copyLink_copiedLabel": "已复制",
   "copyLink_copyLinkLabel": "复制链接",
   "count_candidates": [
