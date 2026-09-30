@@ -122,7 +122,7 @@ export const termsOfServiceContent = {
     },
   },
   'zh-cn': {
-    placeholder: true,
+    placeholder: false,
     title: 'Regulamin',
     description:
       'Przykładowy regulamin. Zastąp ten opis i treść przed uruchomieniem.',
@@ -150,7 +150,7 @@ export const termsOfServiceContent = {
     },
   },
   'zh-hk': {
-    placeholder: true,
+    placeholder: false,
     title: 'Gebruiksvoorwaarden',
     description:
       'Tijdelijke gebruiksvoorwaarden. Vervang deze beschrijving en inhoud vóór de lancering.',
