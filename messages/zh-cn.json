@@ -488,7 +488,7 @@
   "candidatePaywallLock_ctaLabel": "Unlock access",
   "candidatePaywallLock_description": "Choose a plan to unlock this part of your account.",
   "candidatePaywallLock_matchesTitle": "Job matches need a paid plan",
-  "categoryPage_jobsHeading": "{category} 职位",
+  "categoryPage_jobsHeading": "{category} 招聘职位",
   "categoryPage_notFoundText": "Category not found.",
   "commandDialog_searchPlaceholder": "Search for a command to run...",
   "commandDialog_title": "Command Palette",
@@ -515,8 +515,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} open job",
-        "countPlural=*": "{countLabel} open jobs"
+        "countPlural=one": "{countLabel} 招聘职位",
+        "countPlural=*": "{countLabel} 招聘职位"
       }
     }
   ],
@@ -530,8 +530,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} Open job",
-        "countPlural=*": "{countLabel} Open jobs"
+        "countPlural=one": "{countLabel} 招聘职位",
+        "countPlural=*": "{countLabel} 招聘职位"
       }
     }
   ],
@@ -626,8 +626,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} company",
-        "countPlural=*": "{countLabel} companies"
+        "countPlural=one": "{countLabel} 雇主",
+        "countPlural=*": "{countLabel} 雇主"
       }
     }
   ],
@@ -680,8 +680,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} company",
-        "countPlural=*": "{countLabel} companies"
+        "countPlural=one": "{countLabel} 雇主",
+        "countPlural=*": "{countLabel} 雇主"
       }
     }
   ],
@@ -694,8 +694,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} job",
-        "countPlural=*": "{countLabel} jobs"
+        "countPlural=one": "{countLabel} 职位",
+        "countPlural=*": "{countLabel} 职位"
       }
     }
   ],
@@ -708,8 +708,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} post",
-        "countPlural=*": "{countLabel} posts"
+        "countPlural=one": "{countLabel} 职位",
+        "countPlural=*": "{countLabel} 职位"
       }
     }
   ],
@@ -1211,35 +1211,35 @@
   "footer_contactLabel": "Contact us",
   "footer_cookiePolicyLabel": "Cookie Policy",
   "footer_copyrightPrefix": "© {year} {board_name}.",
-  "footer_defaultDescription": "Discover the latest roles from {board_name}.",
-  "footer_forCandidatesHeading": "For Candidates",
-  "footer_forCompaniesHeading": "For Companies",
+  "footer_defaultDescription": "联系学术机构与全球人才。",
+  "footer_forCandidatesHeading": "求职者专区",
+  "footer_forCompaniesHeading": "雇主专区",
   "footer_impressumLabel": "Impressum",
   "footer_locationsLabel": "Locations",
   "footer_poweredByText": "Powered by",
-  "footer_privacyPolicyLabel": "Privacy Policy",
+  "footer_privacyPolicyLabel": "隐私政策",
   "footer_resourcesHeading": "Resources",
   "footer_salariesLabel": "Salaries",
   "footer_sitemapLabel": "Sitemap",
-  "footer_termsOfServiceLabel": "Terms of Service",
+  "footer_termsOfServiceLabel": "服务条款",
   "footer_websiteLabel": "Website",
   "home_blogDescription": "Guides and hiring insight from our team.",
   "home_blogHeading": "From the blog",
-  "home_candidateCtaButton": "Create a candidate profile",
+  "home_candidateCtaButton": "创建求职者账户",
   "home_candidateCtaHeading": "寻找工作机会？",
-  "home_candidateCtaSupporting": "Create a profile to save roles, get alerts, and apply in one place.",
-  "home_categoriesDescription": "Jump straight to the roles in your field.",
+  "home_candidateCtaSupporting": "创建账户，一站式收藏职位、获取职位提醒并申请职位。",
+  "home_categoriesDescription": "直接查看您所在领域的职位",
   "home_categoriesHeading": "通过学科浏览",
-  "home_companiesDescription": "Explore the teams with open roles right now.",
+  "home_companiesDescription": "探索目前正在招聘的团队。",
   "home_companiesHeading": "正在招聘单位",
-  "home_employerCtaButton": "Create an employer profile",
+  "home_employerCtaButton": "创建雇主账户",
   "home_employerCtaHeading": "招聘人才？",
-  "home_employerCtaSupporting": "Post jobs and reach candidates on {boardName}.",
+  "home_employerCtaSupporting": "在 {boardName} 发布职位，触达求职人才",
   "home_emptyHeading": "New roles are on the way",
   "home_emptySupporting": "Check back soon for new opportunities.",
   "home_heroHeadline": "寻找您的下一份学术职位",
   "home_heroSupporting": "搜索中国高校、科研院所和其它学术机构提供的教学、科研、行政和教辅岗位。",
-  "home_latestJobsDescription": "The most recent roles from teams hiring now.",
+  "home_latestJobsDescription": "目前正在招聘的最新职位。",
   "home_latestJobsHeading": "最新职位",
   "home_talentDescription": "Candidates ready for their next move.",
   "home_talentHeading": "Featured talent",
@@ -1603,12 +1603,12 @@
   "monthYearField_monthPlaceholder": "Month",
   "monthYearField_yearPlaceholder": "Year",
   "nav_blog": "Blog",
-  "nav_companies": "Companies",
-  "nav_home": "Jobs",
+  "nav_companies": "雇主",
+  "nav_home": "职位",
   "nav_memberships": "Memberships",
   "nav_post": "发布一个职位",
-  "nav_pricing": "Pricing",
-  "nav_talent": "Talent",
+  "nav_pricing": "报价",
+  "nav_talent": "人才",
   "notFound_body": "The page you're looking for doesn't exist or has moved.",
   "notFound_browseJobsLink": "Browse jobs",
   "notFound_heading": "Page not found",
