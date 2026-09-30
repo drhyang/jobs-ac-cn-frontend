@@ -92,8 +92,8 @@ const LEGAL_LOCALES = [
   'de',
   'fr',
   'es',
-  'pl',
-  'nl',
+  'zh-cn',
+  'zh-hk',
 ] as const satisfies readonly LegalLocale[];
 
 function resolveLegalLocale(locale: string): LegalLocale {
