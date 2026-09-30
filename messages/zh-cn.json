@@ -632,7 +632,7 @@
     }
   ],
   "companySearch_resultsRegionLabel": "Company results",
-  "companySearch_resultsShowingRange": "Showing {from}–{to} of {count} companies",
+  "companySearch_resultsShowingRange": "显示 {count} 中的 {from}–{to} 雇主",
   "companySearch_retryLabel": "Retry",
   "companySearch_searchLabel": "Search",
   "companySearch_selectedCompanyRegionLabel": "Selected company",
@@ -1365,8 +1365,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "Showing {from}–{to} of {countLabel} job",
-        "countPlural=*": "Showing {from}–{to} of {countLabel} jobs"
+        "countPlural=one": "显示 {countLabel} 中的 {from}–{to} 职位",
+        "countPlural=*": "显示 {countLabel} 中的 {from}–{to} 职位"
       }
     }
   ],
