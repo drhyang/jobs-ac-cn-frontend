@@ -1,3 +1,9 @@
+export type QRCodeContent = {
+  title: string;
+  text: string;
+  alt: string;
+};
+
 export type ContactFormContent = {
   name: string;
   namePlaceholder: string;
@@ -23,6 +29,7 @@ export type ContactContent = {
   sendMessageTitle: string;
   sendMessageText: string;
   form: ContactFormContent;
+  qrCode: QRCodeContent;
 };
 
 export const contactContent = {
@@ -53,6 +60,11 @@ export const contactContent = {
       success: 'Thank you. Your message has been sent successfully.',
       error: 'Sorry, your message could not be sent. Please try again.',
     },
+    qrCode: {
+      title: 'Connect with us on WeChat',
+      text: 'Scan the QR code to connect with Jobs.ac.cn on WeChat.',
+      alt: 'Jobs.ac.cn WeChat QR code',
+    },
   },
 
   'zh-cn': {
@@ -82,6 +94,11 @@ export const contactContent = {
       success: '感谢您，您的留言已成功发送。',
       error: '抱歉，您的留言未能发送。请重试。',
     },
+    qrCode: {
+      title: '通过企业微信联系我们',
+      text: '扫描二维码，在企业微信上联系 Jobs.ac.cn。',
+      alt: 'Jobs.ac.cn 企业微信二维码',
+    },
   },
 
   'zh-hk': {
@@ -110,6 +127,11 @@ export const contactContent = {
       sending: '發送中……',
       success: '多謝您，您的留言已成功發送。',
       error: '抱歉，您的留言未能發送。請重試。',
+    },
+    qrCode: {
+      title: '透過企業微信聯絡我們',
+      text: '掃描二維碼，在企業微信上聯絡 Jobs.ac.cn。',
+      alt: 'Jobs.ac.cn 企業微信二維碼',
     },
   },
 } satisfies Record<string, ContactContent>;
