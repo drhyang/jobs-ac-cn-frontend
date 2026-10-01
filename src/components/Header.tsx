@@ -336,7 +336,6 @@ export default function Header({
   ) : user ? (
     <>
       {messagesNav}
-      <LanguageSwitcher />
       <Suspense fallback={null}>
         <LazyAccountMenu
           user={user}
