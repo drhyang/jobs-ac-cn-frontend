@@ -1,61 +1,81 @@
-'use client';
-
-import { Check, ChevronDown, Globe } from 'lucide-react';
-
-import type { LocaleOption } from '@/components/language-switcher';
-import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import type { LocaleOption } from '@/types/locale';
 import { cn } from '@/lib/utils';
 
 export interface LanguageSwitcherMenuProps {
   options: LocaleOption[];
-  activeLabel: string;
   label: string;
   className?: string;
 }
 
+function shortLabel(locale: string) {
+  const normalized = locale.toLowerCase();
+
+  if (normalized === 'en' || normalized.startsWith('en-')) {
+    return 'EN';
+  }
+
+  if (
+    normalized === 'zh' ||
+    normalized === 'zh-cn' ||
+    normalized === 'zh-sg' ||
+    normalized === 'zh-hans' ||
+    normalized.startsWith('zh-hans-')
+  ) {
+    return '简';
+  }
+
+  if (
+    normalized === 'zh-tw' ||
+    normalized === 'zh-hk' ||
+    normalized === 'zh-mo' ||
+    normalized === 'zh-hant' ||
+    normalized.startsWith('zh-hant-')
+  ) {
+    return '繁';
+  }
+
+  return locale.toUpperCase();
+}
+
 export function LanguageSwitcherMenu({
   options,
-  activeLabel,
   label,
   className,
 }: LanguageSwitcherMenuProps) {
   return (
-    <DropdownMenu defaultOpen>
-      <DropdownMenuTrigger
-        render={
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            aria-label={label}
-            className={cn('gap-2', className)}
-            data-test="language-switcher"
-          />
-        }
-      >
-        <Globe className="text-muted-foreground" />
-        <span>{activeLabel}</span>
-        <ChevronDown className="text-muted-foreground" />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="min-w-40">
-        {options.map((option) => (
-          <DropdownMenuItem
-            key={option.locale}
-            nativeButton={false}
-            aria-current={option.active ? 'true' : undefined}
-            render={<a href={option.href} hrefLang={option.locale} />}
+    <nav
+      aria-label={label || 'Language'}
+      className={cn('flex items-center gap-2', className)}
+    >
+      {options.map((option, index) => (
+        <span key={option.locale} className="flex items-center gap-2">
+          {index > 0 && (
+            <span
+              aria-hidden="true"
+              className="text-muted-foreground"
+            >
+              |
+            </span>
+          )}
+
+          <a
+            href={option.href}
+            hrefLang={option.locale}
+            rel="alternate"
+            aria-current={option.active ? 'page' : undefined}
+            aria-label={option.label}
+            title={option.label}
+            className={cn(
+              'text-sm transition-colors',
+              option.active
+                ? 'font-medium text-foreground'
+                : 'text-muted-foreground hover:text-foreground',
+            )}
           >
-            <span className="flex-1">{option.label}</span>
-            {option.active ? <Check /> : null}
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
+            {shortLabel(option.locale)}
+          </a>
+        </span>
+      ))}
+    </nav>
   );
 }
