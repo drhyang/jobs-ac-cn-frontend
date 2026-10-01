@@ -320,56 +320,91 @@ export default function Header({
       ) : null}
     </div>
   );
-  const accountActions = signingOut ? (
-    <Button
-      type="button"
-      variant="ghost"
-      size="icon"
-      disabled
-      aria-label={m.accountHome_signOutLabel()}
-    >
-      <Loader2
-        role="status"
-        aria-label={m.ui_loadingLabel()}
-        className="size-4 animate-spin"
+const accountActions = !sessionReady ? (
+  <div
+    aria-hidden="true"
+    style={{ visibility: 'hidden' }}
+    className="flex items-center gap-2"
+  >
+    {authEnabled ? (
+      <Link
+        to="/auth/sign-in"
+        search={{ returnTo: '/account' }}
+        className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+      >
+        {signInLabel}
+      </Link>
+    ) : null}
+
+    {postJob}
+
+    {signUpHref ? (
+      <Link
+        to={signUpHref}
+        className={buttonVariants({ size: 'sm' })}
+      >
+        {signUpLabel}
+      </Link>
+    ) : null}
+  </div>
+) : signingOut ? (
+  <Button
+    type="button"
+    variant="ghost"
+    size="icon"
+    disabled
+    aria-label={m.accountHome_signOutLabel()}
+  >
+    <Loader2
+      role="status"
+      aria-label={m.ui_loadingLabel()}
+      className="size-4 animate-spin"
+    />
+  </Button>
+) : user ? (
+  <>
+    {messagesNav}
+
+    <Suspense fallback={null}>
+      <LazyAccountMenu
+        user={user}
+        hasAccessGrant={hasAccessGrant}
+        nativeApplications={features.nativeApplications}
+        jobRecommendationsEnabled={
+          features.jobRecommendationsEnabled ?? true
+        }
+        employerCompanies={employerCompanies}
+        canPostJobs={features.publicJobSubmission}
+        onSignOut={onSignOut}
+        onSignOutPendingChange={setSigningOut}
+        signOutAction={signOutAction}
       />
-    </Button>
-  ) : user ? (
-    <>
-      {messagesNav}
-      <Suspense fallback={null}>
-        <LazyAccountMenu
-          user={user}
-          hasAccessGrant={hasAccessGrant}
-          nativeApplications={features.nativeApplications}
-          jobRecommendationsEnabled={features.jobRecommendationsEnabled ?? true}
-          employerCompanies={employerCompanies}
-          canPostJobs={features.publicJobSubmission}
-          onSignOut={onSignOut}
-          onSignOutPendingChange={setSigningOut}
-          signOutAction={signOutAction}
-        />
-      </Suspense>
-    </>
-  ) : (
-    <>
-      {authEnabled ? (
-        <Link
-          to="/auth/sign-in"
-          search={{ returnTo: '/account' }}
-          className={buttonVariants({ variant: 'ghost', size: 'sm' })}
-        >
-          {signInLabel}
-        </Link>
-      ) : null}
-      {postJob}
-      {signUpHref ? (
-        <Link to={signUpHref} className={buttonVariants({ size: 'sm' })}>
-          {signUpLabel}
-        </Link>
-      ) : null}
-    </>
-  );
+    </Suspense>
+  </>
+) : (
+  <>
+    {authEnabled ? (
+      <Link
+        to="/auth/sign-in"
+        search={{ returnTo: '/account' }}
+        className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+      >
+        {signInLabel}
+      </Link>
+    ) : null}
+
+    {postJob}
+
+    {signUpHref ? (
+      <Link
+        to={signUpHref}
+        className={buttonVariants({ size: 'sm' })}
+      >
+        {signUpLabel}
+      </Link>
+    ) : null}
+  </>
+);
 
   return (
     <>
