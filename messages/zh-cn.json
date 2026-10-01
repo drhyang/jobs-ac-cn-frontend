@@ -1453,7 +1453,7 @@
   "meAlerts_title": "Job alerts",
   "meApplications_appliedOn": "Applied {date}",
   "meApplications_backToAccountLabel": "Back to account",
-  "meApplications_browseJobsLink": "浏览职位",
+  "meApplications_browseJobsLink": "Browse jobs",
   "meApplications_emptyText": "You haven’t applied to any jobs yet.",
   "meApplications_jobFallbackLabel": "Job",
   "meApplications_statusApplied": "Applied",
