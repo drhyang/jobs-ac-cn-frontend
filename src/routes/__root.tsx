@@ -435,6 +435,7 @@ function RootChrome({
       boardName={board.name}
       logoUrl={board.logoUrl}
       user={user}
+      sessionReady={sessionReady}
       language={board.language}
       features={board.features}
       hasAccessGrant={hasAccessGrant}
