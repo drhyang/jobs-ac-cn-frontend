@@ -1635,11 +1635,11 @@
   "collectionField_searchPlaceholder": "Search to add…",
   "collectionField_maxSelectionsText": "Choose up to {count}.",
   "collectionField_unavailableEntryLabel": "Unavailable entry",
-  "planComposed_featuredListing": "A {days} day featured listing",
+  "planComposed_featuredListing": "{days} 天置顶展示",
   "planComposed_featuredName": "Featured listing",
-  "planComposed_maxActiveJobs": "Up to {count} active jobs",
-  "planComposed_standardListing": "A {days} day standard listing",
-  "planComposed_standardName": "Job listing",
+  "planComposed_maxActiveJobs": "{count} 个展示职位",
+  "planComposed_standardListing": "{days} 天标准展示",
+  "planComposed_standardName": "职位列表",
   "planFeature_countedValue": "{value} {name}",
   "planFeature_featured": [
     {
@@ -1650,13 +1650,13 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "Includes 1 featured post",
-        "countPlural=*": "Includes {countLabel} featured posts"
+        "countPlural=one": "包含 1 个置顶展示职位",
+        "countPlural=*": "包含 {countLabel} 个置顶展示职位"
       }
     }
   ],
-  "planFeature_featuredAuto": "Every post is featured",
-  "planFeature_liveDays": "Live for {days} days",
+  "planFeature_featuredAuto": "所有职位均置顶展示",
+  "planFeature_liveDays": "{days} 天展示",
   "planFeature_maxActive": [
     {
       "declarations": [
