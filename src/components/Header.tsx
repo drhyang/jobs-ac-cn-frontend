@@ -336,6 +336,7 @@ export default function Header({
   ) : user ? (
     <>
       {messagesNav}
+      <LanguageSwitcher />
       <Suspense fallback={null}>
         <LazyAccountMenu
           user={user}
@@ -361,12 +362,13 @@ export default function Header({
           {signInLabel}
         </Link>
       ) : null}
-      {postJob}
       {signUpHref ? (
         <Link to={signUpHref} className={buttonVariants({ size: 'sm' })}>
           {signUpLabel}
         </Link>
       ) : null}
+      <LanguageSwitcher />
+      {postJob}
     </>
   );
 
@@ -414,7 +416,6 @@ export default function Header({
               data-test="header-actions"
               className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 justify-self-end xl:col-start-3"
             >
-              <LanguageSwitcher />
               {accountActions}
               <Button
                 ref={menuButtonRef}
