@@ -40,6 +40,20 @@ function ContactPage() {
             <ContactForm copy={content.form} />
           </div>
         </section>
+
+        <section>
+          <h2 dir="auto">{content.qrCode.title}</h2>
+          <p dir="auto">{content.qrCode.text}</p>
+
+          <div className="not-typeset mt-6">
+            <img
+              src="/QRCode.png"
+              alt={content.qrCode.alt}
+              width={200}
+              height={200}
+            />
+          </div>
+        </section>
       </div>
     </PageLayout>
   );
