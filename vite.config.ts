@@ -370,15 +370,7 @@ function viteConfig(command: ConfigEnv['command']) {
       tanstackStart({
         router: {
           codeSplittingOptions: {
-            // Private/application routes are not part of the public landing
-            // workload. Keep each route's loader beside its already-lazy UI so
-            // those server-function stubs do not inflate every public entry.
-            splitBehavior: ({ routeId }) =>
-              /^\/(?:account(?:_|\/|$)|alerts(?:\/|$)|auth(?:\/|$)|employers(?:\/|$)|me(?:\/|$)|messages(?:\/|$)|post(?:\/|$)|settings(?:\/|$))/.test(
-                routeId,
-              )
-                ? [['loader', 'component']]
-                : undefined,
+            splitBehavior: () => [['loader', 'component']],
           },
         },
         server: {
