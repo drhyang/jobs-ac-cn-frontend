@@ -367,7 +367,6 @@ export default function Header({
           {signUpLabel}
         </Link>
       ) : null}
-      <LanguageSwitcher />
       {postJob}
     </>
   );
