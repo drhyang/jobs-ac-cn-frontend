@@ -20,7 +20,13 @@ interface PlanLabelEntry {
 }
 
 const PLAN_LABELS = new Map<string, PlanLabelEntry>([
-  ['Free', { name: m.plan_free_name, description: m.plan_free_description }],
+  [
+    'Free',
+    {
+      name: m.plan_free_name,
+      description: m.plan_free_description,
+    },
+  ],
   [
     'Featured listing',
     {
@@ -33,6 +39,41 @@ const PLAN_LABELS = new Map<string, PlanLabelEntry>([
     {
       name: m.plan_talentAccessMonthly_name,
       description: m.plan_talentAccessMonthly_description,
+    },
+  ],
+  [
+    '1 Standard Post',
+    {
+      name: m.plan_standardPost_name,
+      description: m.plan_standardPost_description,
+    },
+  ],
+  [
+    '1 Featured Post',
+    {
+      name: m.plan_featuredPost_name,
+      description: m.plan_featuredPost_description,
+    },
+  ],
+  [
+    '6 Standard Posts',
+    {
+      name: m.plan_standardPosts_name,
+      description: m.plan_standardPosts_description,
+    },
+  ],
+  [
+    '6 Featured Posts',
+    {
+      name: m.plan_featuredPosts_name,
+      description: m.plan_featuredPosts_description,
+    },
+  ],
+  [
+    'Custom Job Posting',
+    {
+      name: m.plan_customJobPosting_name,
+      description: m.plan_customJobPosting_description,
     },
   ],
 ]);
