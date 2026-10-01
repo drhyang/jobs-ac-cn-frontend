@@ -2,7 +2,7 @@
   "adPreview_placeholder": "AD UNIT HERE",
   "adPreview_label": "Ad placements",
   "adPreview_description": "Show placeholders where ads would appear.",
-  "$schema": "https://inlang.com/schema/inlang-message-format",
+  "$schema": "https://inlang.com/schema/inlang-message-format",l
   "accessOffer_everyMonths": [
     {
       "declarations": [
@@ -39,7 +39,7 @@
   "accountAccess_activeBadge": "Active",
   "accountAccess_activeBody": "You have full access to every job on this board.",
   "accountAccess_backToPlansLabel": "← Back to plans",
-  "accountAccess_browseJobsLink": "浏览职位 →",
+  "accountAccess_browseJobsLink": "Browse jobs →",
   "accountAccess_checkoutLoadingText": "Loading secure checkout…",
   "accountAccess_chooseLabel": "Choose",
   "accountAccess_completePurchaseSubtitle": "Enter your payment details below to unlock the full board. You can go back to the plans at any time.",
@@ -119,7 +119,7 @@
   "accountShell_companyProfileNav": "Company profile",
   "accountShell_completeProfileLink": "Complete profile",
   "accountShell_jobAlertsNav": "Job alerts",
-  "accountShell_jobsNav": "职位搜索",
+  "accountShell_jobsNav": "Search jobs",
   "accountShell_membersNav": "Team members",
   "accountShell_profileNav": "Profile",
   "accountShell_profileStrengthLabel": "Profile strength",
