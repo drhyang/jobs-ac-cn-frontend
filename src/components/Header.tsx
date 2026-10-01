@@ -320,7 +320,7 @@ export default function Header({
       ) : null}
     </div>
   );
-const accountActions = !sessionReady ? (
+const accountActions = !sessionReady ? null : signingOut ? (
   <div
     aria-hidden="true"
     style={{ visibility: 'hidden' }}
