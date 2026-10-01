@@ -33,12 +33,18 @@ export const READ_CACHE_TTL = {
 } as const;
 
 type BoardGlobalCacheOptions = {
-  cf: { cacheTtl: number; cacheEverything: true };
+  cf: {
+    cacheEverything: true;
+    cacheTtlByStatus: Record<string, number>;
+  };
 };
 
 /** Workers augments `RequestInit` with a `cf` object; the SDK passes it through. */
 type WorkersRequestInit = RequestInit & {
-  cf?: { cacheTtl?: number; cacheEverything?: boolean };
+  cf?: {
+    cacheEverything?: boolean;
+    cacheTtlByStatus?: Record<string, number>;
+  };
 };
 
 /**
@@ -48,7 +54,13 @@ type WorkersRequestInit = RequestInit & {
  */
 export function boardGlobalReadCache(): BoardGlobalCacheOptions {
   return {
-    cf: { cacheTtl: READ_CACHE_TTL.boardGlobal, cacheEverything: true },
+    cf: {
+      cacheEverything: true,
+      cacheTtlByStatus: {
+        '200-499': READ_CACHE_TTL.boardGlobal,
+        '500-599': -1,
+      },
+    },
   };
 }
 
@@ -80,17 +92,40 @@ export function applyReadCache(req: BoardRequest): BoardRequest {
     return req;
   }
 
+  export function applyReadCache(req: BoardRequest): BoardRequest {
+  const init = req.init as WorkersRequestInit;
+  const method = (init.method ?? 'GET').toUpperCase();
+  const headers = init.headers as Headers;
+  const viewerSpecific =
+    headers.has('authorization') ||
+    headers.has('x-board-access') ||
+    headers.has('x-cavuno-board-capabilities');
+
+  if (init.cache === 'no-store') {
+    delete init.cf;
+    return req;
+  }
+
   if (method === 'GET' && !viewerSpecific) {
-    // Respect an explicit board-global TTL a call site already tagged;
+    // Respect an explicit board-global cache policy already attached;
     // otherwise apply the default short content TTL.
     if (!init.cf?.cacheEverything) {
       init.cf = {
-        cacheTtl: READ_CACHE_TTL.content,
         cacheEverything: true,
+        cacheTtlByStatus: {
+          '200-499': READ_CACHE_TTL.content,
+          '500-599': -1,
+        },
+      };
+    } else if (!init.cf.cacheTtlByStatus) {
+      // Preserve an explicitly tagged cacheEverything request while ensuring
+      // upstream 5xx responses are never retained by the edge cache.
+      init.cf.cacheTtlByStatus = {
+        '200-499': READ_CACHE_TTL.content,
+        '500-599': -1,
       };
     }
   } else {
-    // Authed/grant read or any mutation → never touch the shared edge cache.
     init.cache = 'no-store';
   }
 
