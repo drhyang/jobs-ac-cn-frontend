@@ -990,8 +990,8 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} active job",
-        "countPlural=*": "{countLabel} active jobs"
+        "countPlural=one": "{countLabel} 个展示职位",
+        "countPlural=*": "{countLabel} 个展示职位"
       }
     }
   ],
@@ -1004,12 +1004,12 @@
       ],
       "selectors": ["countPlural"],
       "match": {
-        "countPlural=one": "{countLabel} featured",
-        "countPlural=*": "{countLabel} featured"
+        "countPlural=one": "{countLabel} 置顶展示",
+        "countPlural=*": "{countLabel} 置顶展示"
       }
     }
   ],
-  "employerLanding_featureListingDuration": "{days}-day listing",
+  "employerLanding_featureListingDuration": "{days} 天展示",
   "employerLanding_featureMessages": [
     {
       "declarations": [
