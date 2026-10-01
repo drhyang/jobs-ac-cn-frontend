@@ -336,6 +336,7 @@ export default function Header({
   ) : user ? (
     <>
       {messagesNav}
+      <LanguageSwitcher />
       <Suspense fallback={null}>
         <LazyAccountMenu
           user={user}
@@ -366,6 +367,7 @@ export default function Header({
           {signUpLabel}
         </Link>
       ) : null}
+      <LanguageSwitcher />
       {postJob}
     </>
   );
