@@ -256,7 +256,7 @@ function RootChrome({
   offerGate: Awaited<ReturnType<typeof getRootShellData>>['offerGate'];
   publishableKey: string;
 }) {
-  const { user, employerCompanies, hasAccessGrant, preview, clearSession } =
+  const { user, employerCompanies, hasAccessGrant, preview, ready: sessionReady, clearSession } =
     useRootSession();
   const [messagingUnreadCount, publishMessagingUnreadCount] =
     useViewerUnreadCount(user?.id ?? null);
