@@ -98,6 +98,7 @@ export default function Header({
   boardName,
   logoUrl,
   user,
+  sessionReady,
   features,
   hasAccessGrant = false,
   employerCompanies = null,
@@ -111,6 +112,7 @@ export default function Header({
   boardName: string;
   logoUrl: string | null;
   user: BoardUser | null;
+  sessionReady: boolean;
   language: string;
   features: {
     candidates: boolean;
