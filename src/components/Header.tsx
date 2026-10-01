@@ -21,7 +21,6 @@ import { menuColorClasses } from '../lib/menu-color';
 import { resolveSignupDestination } from '../lib/signup-destination';
 import { m } from '../paraglide/messages';
 
-import { LanguageSwitcher } from '@/components/language-switcher';
 import type { SignOutAction } from './header-account-menu';
 import type { CompanyMarketSuggestionState } from '@/components/company-search-combobox';
 import { HeaderSearchEnhanced } from '@/components/header-search-enhanced';
@@ -98,7 +97,6 @@ export default function Header({
   boardName,
   logoUrl,
   user,
-  sessionReady,
   features,
   hasAccessGrant = false,
   employerCompanies = null,
@@ -112,7 +110,6 @@ export default function Header({
   boardName: string;
   logoUrl: string | null;
   user: BoardUser | null;
-  sessionReady: boolean;
   language: string;
   features: {
     candidates: boolean;
@@ -300,7 +297,7 @@ export default function Header({
             'max-w-48 truncate',
             search.visible &&
               logoUrl &&
-              'sr-only sm:not-sr-only sm:inline',
+              'sr-only sm:not-sr-only sm:inline xl:sr-only 2xl:not-sr-only 2xl:inline',
           )}
           title={boardName}
         >
@@ -320,91 +317,56 @@ export default function Header({
       ) : null}
     </div>
   );
-const accountActions = !sessionReady ? null : signingOut ? (
-  <div
-    aria-hidden="true"
-    style={{ visibility: 'hidden' }}
-    className="flex items-center gap-2"
-  >
-    {authEnabled ? (
-      <Link
-        to="/auth/sign-in"
-        search={{ returnTo: '/account' }}
-        className={buttonVariants({ variant: 'ghost', size: 'sm' })}
-      >
-        {signInLabel}
-      </Link>
-    ) : null}
-
-    {postJob}
-
-    {signUpHref ? (
-      <Link
-        to={signUpHref}
-        className={buttonVariants({ size: 'sm' })}
-      >
-        {signUpLabel}
-      </Link>
-    ) : null}
-  </div>
-) : signingOut ? (
-  <Button
-    type="button"
-    variant="ghost"
-    size="icon"
-    disabled
-    aria-label={m.accountHome_signOutLabel()}
-  >
-    <Loader2
-      role="status"
-      aria-label={m.ui_loadingLabel()}
-      className="size-4 animate-spin"
-    />
-  </Button>
-) : user ? (
-  <>
-    {messagesNav}
-
-    <Suspense fallback={null}>
-      <LazyAccountMenu
-        user={user}
-        hasAccessGrant={hasAccessGrant}
-        nativeApplications={features.nativeApplications}
-        jobRecommendationsEnabled={
-          features.jobRecommendationsEnabled ?? true
-        }
-        employerCompanies={employerCompanies}
-        canPostJobs={features.publicJobSubmission}
-        onSignOut={onSignOut}
-        onSignOutPendingChange={setSigningOut}
-        signOutAction={signOutAction}
+  const accountActions = signingOut ? (
+    <Button
+      type="button"
+      variant="ghost"
+      size="icon"
+      disabled
+      aria-label={m.accountHome_signOutLabel()}
+    >
+      <Loader2
+        role="status"
+        aria-label={m.ui_loadingLabel()}
+        className="size-4 animate-spin"
       />
-    </Suspense>
-  </>
-) : (
-  <>
-    {authEnabled ? (
-      <Link
-        to="/auth/sign-in"
-        search={{ returnTo: '/account' }}
-        className={buttonVariants({ variant: 'ghost', size: 'sm' })}
-      >
-        {signInLabel}
-      </Link>
-    ) : null}
-
-    {postJob}
-
-    {signUpHref ? (
-      <Link
-        to={signUpHref}
-        className={buttonVariants({ size: 'sm' })}
-      >
-        {signUpLabel}
-      </Link>
-    ) : null}
-  </>
-);
+    </Button>
+  ) : user ? (
+    <>
+      {messagesNav}
+      <Suspense fallback={null}>
+        <LazyAccountMenu
+          user={user}
+          hasAccessGrant={hasAccessGrant}
+          nativeApplications={features.nativeApplications}
+          jobRecommendationsEnabled={features.jobRecommendationsEnabled ?? true}
+          employerCompanies={employerCompanies}
+          canPostJobs={features.publicJobSubmission}
+          onSignOut={onSignOut}
+          onSignOutPendingChange={setSigningOut}
+          signOutAction={signOutAction}
+        />
+      </Suspense>
+    </>
+  ) : (
+    <>
+      {authEnabled ? (
+        <Link
+          to="/auth/sign-in"
+          search={{ returnTo: '/account' }}
+          className={buttonVariants({ variant: 'ghost', size: 'sm' })}
+        >
+          {signInLabel}
+        </Link>
+      ) : null}
+      {postJob}
+      {signUpHref ? (
+        <Link to={signUpHref} className={buttonVariants({ size: 'sm' })}>
+          {signUpLabel}
+        </Link>
+      ) : null}
+    </>
+  );
 
   return (
     <>
@@ -450,7 +412,6 @@ const accountActions = !sessionReady ? null : signingOut ? (
               data-test="header-actions"
               className="col-start-2 row-start-1 flex shrink-0 items-center gap-2 justify-self-end xl:col-start-3"
             >
-              <LanguageSwitcher />
               {accountActions}
               <Button
                 ref={menuButtonRef}
